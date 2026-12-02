@@ -1,30 +1,15 @@
 {
   "channel": "stable",
-  "version": "1.7.1",
-  "released": "2026-11-27T08:02:21.727Z",
+  "version": "1.7.3",
+  "released": "2026-12-02T19:28:02.148Z",
   "assets": {
-    "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.1/LTS-Control-1.7.1-macos-arm64.pkg",
-      "sha256": "32a33ad209e563a6ca05c7336fdf8a9043f3d85adab1eb6e4c7c7a2112fb6093",
-      "size": 96735969
-    },
-    "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.1/LTS-Control-1.7.1-macos-x64.pkg",
-      "sha256": "3f538928a568ddcde327958f04a40d65fb306f5dd1d0b1a8695c555677947865",
-      "size": 114289514
-    },
     "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.1/LTS-Control-Setup-1.7.1.exe",
-      "sha256": "146daa5ff17b2432eecfce599490246dec31f02a342f5e4eca2636817121c3d6",
-      "size": 108714974
-    },
-    "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.1/lts-control_1.7.1_amd64.deb",
-      "sha256": "afe5340a6d1b2115fd72d7e2ac66a3f3b2473456dee06c1463bd339a95c18021",
-      "size": 59044812
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.3/LTS-Control-Setup-1.7.3.exe",
+      "sha256": "3f91f499964602f3eaa6007aaf30535233a629c691758c3f4428ac4607698a8e",
+      "size": 108730818
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.1",
-  "summary": "## [1.7.1] - 2026-11-27\r\n\r\nRelease 1.7.1. One fix: a DirecTV receiver that was asked for its guide and scanned at the same time stopped\r\nanswering its own remote for a while. Not yet run against a receiver on site: the pause between requests was chosen\r\nfrom one venue's report, and the automated tests drive a stand-in receiver.\r\n\r\n### Fixed\r\n\r\n- **DirecTV receivers are asked more gently.** Background questions to a receiver (the guide fill, the now-playing\r\n  poll, a lineup scan) are now half a second apart instead of 150 ms, because a box asked several times a second for\r\n  minutes stopped answering its own remote. Staff commands no longer wait out that pause. Starting a receiver scan\r\n  drops the guide requests still queued for that box, and guide refreshes of every lineup read from it wait until the\r\n  scan ends.",
-  "signature": "ed25519:XOswSPMOlrfTu0+gpZR1UBHzXNu4FHtTXG2nnCjFlsAh2LVYOtCa+7pGzYgPJjIogEM0GgJXz6lFWyJkLBPSDg=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.3",
+  "summary": "## [1.7.3] - 2026-12-02\r\n\r\nRelease 1.7.3. Touch and polish for the staff screens. Every control a finger has to hit on a kiosk or a phone is\r\nnow at least as tall as a standard button, buttons show they were pressed, small labels grow with a large screen,\r\nand the search fields suit an on-screen keyboard; admin pages get the same sizes on a tablet or phone and keep\r\ntheir compact layout at a desk. Two fixes: a wall panel's audio-only view comes back exactly where it was left after a\r\nreload, and a Govee scan finds lights on a server with more than one network. The web app now has a written design system (`design-system/lts-control/`). Not yet tried on panel hardware\r\nor a phone: sizes were measured on 90 screens at seven sizes in demo mode, in a desktop browser told it has a\r\ntouch screen. Docs: user guide 5, how-to 15, `docs/development.md` 11. Roku and Apple TV sources now say what they\r\nare showing, as DirecTV sources do; not yet run against a Roku or an Apple TV on site either: the automated tests\r\ndrive stand-ins, and the Roku TV tuner query follows Roku's documentation.\r\n\r\n### Added\r\n\r\n- **Now playing for Roku and Apple TV sources.** The line under a source (tiles, pick lists, the phone) names the\r\n  app a player is on, \"Netflix\" or \"YouTube TV\", as it names the channel of a DirecTV source. An Apple TV paired\r\n  for AirPlay adds the title of what is playing; a Roku TV on its own tuner adds the antenna programme. A Roku\r\n  does not say what a streaming app is playing, so a Roku stick or box shows the app only. Read every 30 seconds\r\n  and just after a key or an app launch; a player that stops answering drops its line after two missed reads.\r\n  Docs: stb-setup, \"What is on, everywhere\".\r\n\r\n- **A design system for the web app**, in `design-system/lts-control/`: `MASTER.md` is the design system as it\r\n  ships (colour and type tokens, components to reuse, touch, motion and layout rules, and a checklist for a UI\r\n  change); `pages/` takes per-page overrides. `REVIEW.md` records a review of the staff kiosk and phone screens\r\n  against the Web Interface Guidelines: what was fixed, what was decided and what is still open. Docs:\r\n  `docs/development.md` 11.\r\n\r\n### Changed\r\n\r\n- **Buttons answer a touch.** Every button dips and its background lightens (darkens in the light theme) while a finger is on it; the label stays as it was. A touch\r\n  screen has no hover, so until now a kiosk or a phone showed nothing between the tap and the result.\r\n- **Small labels keep up on a large kiosk.** Marker captions, badges and tags were a fixed 9 to 11 pixels\r\n  while everything around them grew with the screen; they now scale with it and with the text-size setting.\r\n  Phones and Retina panels look the same as before.\r\n- **Every control on the staff screens is a full-size touch target.** The header switches, tabs, the search\r\n  field, the audio rows (mute, −3, +3, the source list, the zone name), light rows, chips and the phone's\r\n  smaller buttons were 19 to 38 pixels tall; all are now as tall as a standard button. Admin pages get the\r\n  same on a tablet or phone, and keep their compact buttons and fields on a mouse-only desk.\r\n- **Search fields suit an on-screen keyboard.** Where is the game?, the phone's TV search and the channel\r\n  searches show a Search key, and the keyboard no longer autocorrects or capitalises team and channel names.\r\n- **Phone:** the Back arrow on a TV, a source and an audio zone, and the swipe hint's Got it, are full-size\r\n  touc",
+  "signature": "ed25519:prG/YB4HIi0DY+QvZu37QpaqHn06jUQuqcU7uGqGuPgmO9/T54FFT2WYwLW0doCqgZhksOM20XrK4db1Ncp0BQ=="
 }
