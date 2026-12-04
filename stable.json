@@ -1,30 +1,25 @@
 {
   "channel": "stable",
-  "version": "1.7.7",
-  "released": "2026-12-04T05:39:05.436Z",
+  "version": "1.7.8",
+  "released": "2026-12-04T07:34:40.783Z",
   "assets": {
     "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.7/LTS-Control-1.7.7-macos-arm64.pkg",
-      "sha256": "c289b861a5abda21adc683aec759208e27037d7b719592dd3064dbd8c078c7e4",
-      "size": 104766168
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.8/LTS-Control-1.7.8-macos-arm64.pkg",
+      "sha256": "8dba858a7c226fa3102dc9eca77c53699f16ae3cc45a5a38247f1419b31757cb",
+      "size": 114146157
     },
     "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.7/LTS-Control-1.7.7-macos-x64.pkg",
-      "sha256": "7601e65e36356ada9d5ad81fd5eb55b4ed2940124fbd0ffd2c719f1aa9a30bdd",
-      "size": 113304098
-    },
-    "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.7/LTS-Control-Setup-1.7.7.exe",
-      "sha256": "5c61171ae05545166b55d88cb5f45f4ff92e2ce1b7af3ce5529b6a3d57207277",
-      "size": 112382283
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.8/LTS-Control-1.7.8-macos-x64.pkg",
+      "sha256": "e0fe67c7fcfbe6ada1dfbc45ff850cc15de255abb7c76fb922b87f9139ff1c2a",
+      "size": 113321289
     },
     "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.7/lts-control_1.7.7_amd64.deb",
-      "sha256": "049c7796eca061d1f19fb444f3cfb57af61c4c3c081a10907312b33c67fbf8b5",
-      "size": 62718264
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.8/lts-control_1.7.8_amd64.deb",
+      "sha256": "5c713848155177f82798fba95242c0a59b80920536613deca445d36b0e9555e5",
+      "size": 62724284
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.7",
-  "summary": "## [1.7.7] - 2026-12-04\r\n\r\nRelease 1.7.7. Govee lights can be reached over Matter, next to the local LAN and the cloud, for the models that\r\noffer Matter but no LAN Control. Not yet run against a real Govee light: the automated tests pair and drive a virtual Matter light on a simulated\r\nnetwork, and the server this was built on has no IPv6, so real Matter sockets were never opened.\r\n\r\n### Added\r\n\r\n- **Govee over Matter.** Each Govee light now has a **Connection**: **Matter**, **Local LAN** or **Cloud**\r\n  (Lighting › Govee). Picking Matter for a light asks for the pairing code the Govee app shows (the light ›\r\n  Settings › Matter); the light then joins the server's own Matter network and stays in the Govee app. Over Matter\r\n  the light is driven on the network without an account, fades over the time a scene asks for, and reports changes\r\n  made elsewhere by itself. A light the scan does not find can be added by its Matter code alone (Lighting › Govee\r\n  › Matter), and a light can be switched between the ways it has at any time. Govee's own scenes still need the\r\n  cloud key. Matter needs IPv6 enabled on the server (link-local is enough) and the lights on the same network;\r\n  where it cannot run, the Matter section says why and the LAN and cloud lights are not affected. The effect\r\n  pace setting of 1.7.6 covers Matter lights as well as LAN ones.\r\n  Docs: user guide 4.19, how-to 36, troubleshooting 10.\r\n- **A shared Matter controller in the server** (`modules/matter`, matter.js 0.18.1, loaded only once a device is\r\n  paired), offered to plugins as the `matter` capability. It is what a general Matter plugin for other brands'\r\n  lights, plugs and sensors would be built on.",
-  "signature": "ed25519:GD6asFNgFg/6NpjoqlCYDJF57hX+ek/gggmTaEwufpKIzEbg4nK4MB9uOVfjynC/+EP0CBEIvdX2sPoTWLcFCA=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.8",
+  "summary": "## [1.7.8] - 2026-12-04\r\n\r\nRelease 1.7.8. The full-screen Lights sheet opens on tiles for groups and floor zones, and a read through the\r\nGovee plugin's three connections fixed ten faults, most of them about the cloud's daily request limit. Neither\r\nhas been tried on a panel or against real lights yet.\r\n\r\n### Changed\r\n\r\n- **The full-screen Lights sheet opens on tiles.** **More** on the Lights pane used to list every light as a card.\r\n  It now shows one large tile per light group (Lighting › Groups) and one per floor zone for the lights in no\r\n  group: the name, how many are on, how many are offline, a switch and a level for all of them. A tile opens onto\r\n  its lights, one line each with its own switch, under the tile's colour, white and effects; a line opens that\r\n  light's own controls, and **‹ All lights** goes back. An offline light says so on its line and its reason only\r\n  once opened. Not yet tried on a panel.\r\n\r\n### Fixed\r\n\r\nA read through the Govee plugin's three connections (Local LAN, cloud, Matter) for faults and for places where\r\nthey get in each other's way. None of this has been run against real lights yet.\r\n\r\n- **Saving a Govee light no longer reads the whole Govee account again.** Every change to a light (a name, a zone,\r\n  the staff switch) fetched the cloud's device list and each light's scenes afresh; putting 65 lights in a zone\r\n  one after another could spend the day's 10,000 requests. The account is now read when the cloud settings or the\r\n  key change, on **Scan**, and each light's scenes once.\r\n- **Cloud status reads fit the daily limit.** Reading every cloud light every two minutes passes 10,000 requests a\r\n  day at about 14 lights. The reads now slow down as cloud lights are added, so they stay under 6,000 a day and\r\n  leave the rest for commands: 65 cloud lights are each read about every 16 minutes.\r\n- **The low-budget pause ends by itself.** Once fewer than 500 requests were left, status reads stopped and never\r\n  started again without a restart, because nothing read the count after Govee reset it. One light is now read\r\n  every half hour while paused, and a refusal from Govee (a wrong key, too many requests) clears once it answers\r\n  again.\r\n- **The request count is read from the daily counter.** Govee's answers can carry a per-minute counter next to the\r\n  daily one; the plugin now keeps the one with the larger limit.\r\n- **A cloud that could not be reached at start is tried again** on the next status read, instead of leaving cloud\r\n  lights without their list until the settings were saved.\r\n- **Pairing a Matter light no longer times out in the browser.** Pairing takes up to two minutes; the page gave up\r\n  after twenty seconds while the server carried on.\r\n- **Removing a paired Matter light keeps changes made meanwhile.** The removal wrote back the light list it had\r\n  read before unpairing, undoing an edit made in those seconds.\r\n- **The Matter controller is started again after a failed start**, once a minute, while a light uses it.\r\n- **Changing a light's Connection stops the effect running on it** and drops what the old connection last said\r\n  about it, so an effect sent change by change cannot follow a light onto the cloud and spend its requests.\r\n- **Scan leaves a light on the cloud when you put it there.** A scan moved any light that answered on the LAN to\r\n  Local LAN, including one deliberately set to cloud; it now moves only a light that had no LAN address before.\r\n\r\nKnown and left as they are",
+  "signature": "ed25519:qFNLTlJ0aHS7Dw6Ecqk/wn4H9CZ7N6J5I0gOCtmMTe0zwPkPDyZYjUprls6MKCBLTjfRjXXRjkEq5PUVtgNxAg=="
 }
