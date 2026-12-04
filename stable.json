@@ -1,30 +1,25 @@
 {
   "channel": "stable",
-  "version": "1.7.6",
-  "released": "2026-12-03T21:58:20.410Z",
+  "version": "1.7.7",
+  "released": "2026-12-04T05:36:37.388Z",
   "assets": {
     "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/1.7.6/LTS-Control-1.7.6-macos-arm64.pkg",
-      "sha256": "deb962bcf10dd51d760f0ab770387c0f4f0faecf8a7056bcc224d742d99866dd",
-      "size": 106150224
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.7/LTS-Control-1.7.7-macos-arm64.pkg",
+      "sha256": "c289b861a5abda21adc683aec759208e27037d7b719592dd3064dbd8c078c7e4",
+      "size": 104766168
     },
     "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/1.7.6/LTS-Control-1.7.6-macos-x64.pkg",
-      "sha256": "2405c21ddbc2b3ddd8d38555bc7fbec6dd5d58fffc655a3e9af4dc0e3f84cbf7",
-      "size": 114324036
-    },
-    "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/1.7.6/LTS-Control-Setup-1.7.6.exe",
-      "sha256": "3f4887cbac389ab7cf2b1d3d0cc6dbe5fae40fbcd960d125fb3c6f960e2d9018",
-      "size": 108749265
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.7/LTS-Control-1.7.7-macos-x64.pkg",
+      "sha256": "7601e65e36356ada9d5ad81fd5eb55b4ed2940124fbd0ffd2c719f1aa9a30bdd",
+      "size": 113304098
     },
     "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/1.7.6/lts-control_1.7.6_amd64.deb",
-      "sha256": "1bfba7a281fd4c894ddcd19cd85bec5bb7214ba461e55d91a44ec4cef57831dd",
-      "size": 59080360
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.7/lts-control_1.7.7_amd64.deb",
+      "sha256": "049c7796eca061d1f19fb444f3cfb57af61c4c3c081a10907312b33c67fbf8b5",
+      "size": 62718264
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/1.7.6",
-  "summary": "## [1.7.6] - 2026-12-03\r\n\r\nRelease 1.7.6. Long lists of lights fold away, scrolling a list of audio zones on a phone no longer changes a\r\nlevel by accident, and effects on Govee LAN lights can be sent faster. Not yet run against real lights or on a\r\nphone: the automated tests drive stand-ins in a desktop browser, and how fast a Govee light follows is not known.\r\n\r\n### Added\r\n\r\n- **Govee: effect pace on LAN lights.** Lighting › Govee › **Effect pace on LAN lights** sets the least time\r\n  between two commands of an effect to one light (100 to 2000 ms, 1000 as before). A beat takes two commands, so\r\n  1000 allows 30 beats a minute, 500 allows 60 and 250 allows 120; the tempo of a scene is followed up to that.\r\n  How fast a light really follows differs by model and is not known for any: lower it step by step and watch.\r\n  Cloud-only lights are not affected; they play Govee's own scenes at Govee's pace. The Lights pane still says\r\n  \"slowed for this light\" from 30 beats a minute whatever the pace. Docs: user guide 4.19.\r\n\r\n### Changed\r\n\r\n- **Audio faders no longer catch a scroll.** On a touch screen a level fader that lies sideways (the phone's Audio\r\n  tab, the side pane, the Audio sheet's rows) moves only once the finger has travelled sideways on it. A swipe up\r\n  or down that starts on a fader scrolls the page, and a tap on the track no longer jumps the level there: put a\r\n  finger down and slide. The tall faders (a zone opened full screen, the mixer) and the mouse work as before.\r\n- **A light's own scenes fold into a list.** A light with more than four scenes of its own (a Govee light lists\r\n  dozens) offers them as one drop-down under its colours instead of a wall of buttons; four or fewer stay\r\n  buttons.\r\n- **A floor zone's lights fold away.** On every staff Lights pane (the side pane, the full-screen sheet, the\r\n  phone's tab) a zone's name is a heading that minimizes its lights: one line with the zone, how many of its\r\n  lights are on, and **On** / **Off** for all of them. Each screen remembers which zones it minimized. The zone's\r\n  name now shows even when every light is in the same zone (it used to show only with two zones or more).",
-  "signature": "ed25519:9/rhKHL72kh1IgoxijnnAUl7ctM/j6vcQ7ri4HMTyMKcw8ZlV1D7ywbr2XFh7KaDAHqshpQ71fMN6NsenURhDw=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.7",
+  "summary": "## [1.7.7] - 2026-12-04\r\n\r\nRelease 1.7.7. Govee lights can be reached over Matter, next to the local LAN and the cloud, for the models that\r\noffer Matter but no LAN Control. Not yet run against a real Govee light: the automated tests pair and drive a virtual Matter light on a simulated\r\nnetwork, and the server this was built on has no IPv6, so real Matter sockets were never opened.\r\n\r\n### Added\r\n\r\n- **Govee over Matter.** Each Govee light now has a **Connection**: **Matter**, **Local LAN** or **Cloud**\r\n  (Lighting › Govee). Picking Matter for a light asks for the pairing code the Govee app shows (the light ›\r\n  Settings › Matter); the light then joins the server's own Matter network and stays in the Govee app. Over Matter\r\n  the light is driven on the network without an account, fades over the time a scene asks for, and reports changes\r\n  made elsewhere by itself. A light the scan does not find can be added by its Matter code alone (Lighting › Govee\r\n  › Matter), and a light can be switched between the ways it has at any time. Govee's own scenes still need the\r\n  cloud key. Matter needs IPv6 enabled on the server (link-local is enough) and the lights on the same network;\r\n  where it cannot run, the Matter section says why and the LAN and cloud lights are not affected. The effect\r\n  pace setting of 1.7.6 covers Matter lights as well as LAN ones.\r\n  Docs: user guide 4.19, how-to 36, troubleshooting 10.\r\n- **A shared Matter controller in the server** (`modules/matter`, matter.js 0.18.1, loaded only once a device is\r\n  paired), offered to plugins as the `matter` capability. It is what a general Matter plugin for other brands'\r\n  lights, plugs and sensors would be built on.",
+  "signature": "ed25519:2BLSpzHP3a9bRvRyCa/H2kkIZ8X70ZRewK3mkTvQDszQBzf16rHpcBULIuba/6M18cAUqHTl2PDCA65ng86rAQ=="
 }
