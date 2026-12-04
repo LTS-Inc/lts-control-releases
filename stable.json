@@ -1,7 +1,7 @@
 {
   "channel": "stable",
   "version": "1.7.7",
-  "released": "2026-12-04T05:36:37.388Z",
+  "released": "2026-12-04T05:39:05.436Z",
   "assets": {
     "darwin-arm64": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.7/LTS-Control-1.7.7-macos-arm64.pkg",
@@ -13,6 +13,11 @@
       "sha256": "7601e65e36356ada9d5ad81fd5eb55b4ed2940124fbd0ffd2c719f1aa9a30bdd",
       "size": 113304098
     },
+    "win32-x64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.7/LTS-Control-Setup-1.7.7.exe",
+      "sha256": "5c61171ae05545166b55d88cb5f45f4ff92e2ce1b7af3ce5529b6a3d57207277",
+      "size": 112382283
+    },
     "linux-amd64-deb": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.7/lts-control_1.7.7_amd64.deb",
       "sha256": "049c7796eca061d1f19fb444f3cfb57af61c4c3c081a10907312b33c67fbf8b5",
@@ -21,5 +26,5 @@
   },
   "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.7",
   "summary": "## [1.7.7] - 2026-12-04\r\n\r\nRelease 1.7.7. Govee lights can be reached over Matter, next to the local LAN and the cloud, for the models that\r\noffer Matter but no LAN Control. Not yet run against a real Govee light: the automated tests pair and drive a virtual Matter light on a simulated\r\nnetwork, and the server this was built on has no IPv6, so real Matter sockets were never opened.\r\n\r\n### Added\r\n\r\n- **Govee over Matter.** Each Govee light now has a **Connection**: **Matter**, **Local LAN** or **Cloud**\r\n  (Lighting › Govee). Picking Matter for a light asks for the pairing code the Govee app shows (the light ›\r\n  Settings › Matter); the light then joins the server's own Matter network and stays in the Govee app. Over Matter\r\n  the light is driven on the network without an account, fades over the time a scene asks for, and reports changes\r\n  made elsewhere by itself. A light the scan does not find can be added by its Matter code alone (Lighting › Govee\r\n  › Matter), and a light can be switched between the ways it has at any time. Govee's own scenes still need the\r\n  cloud key. Matter needs IPv6 enabled on the server (link-local is enough) and the lights on the same network;\r\n  where it cannot run, the Matter section says why and the LAN and cloud lights are not affected. The effect\r\n  pace setting of 1.7.6 covers Matter lights as well as LAN ones.\r\n  Docs: user guide 4.19, how-to 36, troubleshooting 10.\r\n- **A shared Matter controller in the server** (`modules/matter`, matter.js 0.18.1, loaded only once a device is\r\n  paired), offered to plugins as the `matter` capability. It is what a general Matter plugin for other brands'\r\n  lights, plugs and sensors would be built on.",
-  "signature": "ed25519:2BLSpzHP3a9bRvRyCa/H2kkIZ8X70ZRewK3mkTvQDszQBzf16rHpcBULIuba/6M18cAUqHTl2PDCA65ng86rAQ=="
+  "signature": "ed25519:GD6asFNgFg/6NpjoqlCYDJF57hX+ek/gggmTaEwufpKIzEbg4nK4MB9uOVfjynC/+EP0CBEIvdX2sPoTWLcFCA=="
 }
