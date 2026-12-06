@@ -1,7 +1,7 @@
 {
   "channel": "stable",
   "version": "1.7.10",
-  "released": "2026-12-06T22:55:19.054Z",
+  "released": "2026-12-06T22:57:37.192Z",
   "assets": {
     "darwin-arm64": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.10/LTS-Control-1.7.10-macos-arm64.pkg",
@@ -13,6 +13,11 @@
       "sha256": "22c2f9db4e83d6e1779663e67fa7300957c23f278fe417a20137977cf4ee938e",
       "size": 113539191
     },
+    "win32-x64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.10/LTS-Control-Setup-1.7.10.exe",
+      "sha256": "82adacf7c3636be2c0a820eb38646a4c197ca28be2b2c58899f862731b24b0d0",
+      "size": 112510673
+    },
     "linux-amd64-deb": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.10/lts-control_1.7.10_amd64.deb",
       "sha256": "a729dc9e885a7197fca486b6a69cc501224e9b68252b82cffdb4cbd674b684b1",
@@ -21,5 +26,5 @@
   },
   "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.10",
   "summary": "## [1.7.10] - 2026-12-06\r\n\r\nRelease 1.7.10. Staff build, change and delete lighting scenes from the Lights sheet, a scene takes whole light\r\ngroups, and Matter pairing gets the Windows firewall rules it was missing. None of it has been tried on a panel or\r\na Windows server yet.\r\n\r\n### Added\r\n\r\n- **Staff build, change and delete lighting scenes from the Lights sheet.** With Admin › Lighting › Groups › **Staff\r\n  may build and change scenes from the Lights sheet** on, the sheet's **Edit scenes** opens the scene builder of\r\n  the Scenes tab with the lights shown to staff: tick the lights, pick some or all, set colour, level, white, an\r\n  effect, its tempo and a fade, **Try it** on the real lights, and save it as a button. Every control says in\r\n  plain words what it does, and a five-step guide heads the list. A scene in the list opens to be changed or\r\n  deleted, the ones an admin built included; a preset that does anything besides lights cannot be touched, a\r\n  light not shown to staff cannot be added, and at most 24 scenes can be made from the panels. **As the lights are\r\n  now** starts a scene from what the lights show, which replaces 1.7.9's Save as scene. Off by default, because a\r\n  panel has no login. The sheet is reached from the side pane, so this is not on phones. Not yet tried on a panel.\r\n- **Add a group to a scene.** The scene builder (Lighting › Scenes and the staff one) has an **Add a group** row\r\n  above the lights: a tap puts every light of a light group in the scene and picks them, so the next colour or\r\n  level goes to the group. Unticking a light in the list leaves it out, and the button reads how many of the\r\n  group are in (\"Patio · 5 of 6\"); a group that is fully in is taken out by the same button. **Pick a group**\r\n  stays for choosing which lights a change goes to without changing what is in the scene.\r\n\r\n### Fixed\r\n\r\n- **Matter pairing on a Windows server.** The Windows firewall drops inbound UDP it did not ask for, and nothing\r\n  opened it for Matter: a light waiting to be paired is found by its mDNS answers on UDP 5353, and a paired light\r\n  reports to the server on UDP 5540, so on Windows pairing ran out its 90 seconds without finding the light. The\r\n  server now adds both rules when Matter first starts, as it does for Govee's LAN port, and the installer adds\r\n  them as well; a rule that could not be added is named in the pairing error. Not yet run on a Windows server.",
-  "signature": "ed25519:YlVZiQbM2SCY4iMWvKk8Il7jRGaub1KWlrlMi2TD8gWCnZ0zbp1ZtMFGKQu7+yntLiEdYp2exIZIy1Jaw2XbBw=="
+  "signature": "ed25519:bcG0yd3Sq62fi/uKTPfBiAQsFLTsHkyp6hThXGJkxcfTRlxtr4lc4XiZJCsjisrZGwzEqBQzqMAYxV2YSi2xBg=="
 }
