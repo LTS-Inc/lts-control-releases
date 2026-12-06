@@ -1,30 +1,25 @@
 {
   "channel": "stable",
-  "version": "1.7.9",
-  "released": "2026-12-05T00:15:57.460Z",
+  "version": "1.7.10",
+  "released": "2026-12-06T22:55:19.054Z",
   "assets": {
     "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.9/LTS-Control-1.7.9-macos-arm64.pkg",
-      "sha256": "eca579b5f046061ec11fda1153fddb97f92f4ee6382b3076234fe3c682b85828",
-      "size": 104786246
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.10/LTS-Control-1.7.10-macos-arm64.pkg",
+      "sha256": "2ba0a7ae0895130bbb90aff1a2534355c17c75d595569506f15991689e22f7c2",
+      "size": 104993102
     },
     "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.9/LTS-Control-1.7.9-macos-x64.pkg",
-      "sha256": "f8db282d66d3143e4dadfd457fe2d53446b88e7421e7d47f82ae5e1e17ce91d7",
-      "size": 113327554
-    },
-    "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.9/LTS-Control-Setup-1.7.9.exe",
-      "sha256": "d58ed4ab595f88fc63cef0ec95159b9a822ea55ae89183564a5b8f6b7e77ca5b",
-      "size": 112414255
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.10/LTS-Control-1.7.10-macos-x64.pkg",
+      "sha256": "22c2f9db4e83d6e1779663e67fa7300957c23f278fe417a20137977cf4ee938e",
+      "size": 113539191
     },
     "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.9/lts-control_1.7.9_amd64.deb",
-      "sha256": "446fa7a8da44b6c54ead3a67db7734d89bc3ebf89c7500641974dcfe1ed79be7",
-      "size": 62726444
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.10/lts-control_1.7.10_amd64.deb",
+      "sha256": "a729dc9e885a7197fca486b6a69cc501224e9b68252b82cffdb4cbd674b684b1",
+      "size": 62813652
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.9",
-  "summary": "## [1.7.9] - 2026-12-04\r\n\r\nRelease 1.7.9. The Lights pane can be one button, staff can save scenes from the Lights sheet, and the colour\r\nswatches send pure colours at full level. None of it has been tried on a panel or against real lights yet.\r\n\r\n### Added\r\n\r\n- **The Lights pane as one button.** Admin › Lighting › Groups › **Lights on the staff side pane** swaps the rows\r\n  for a single **Lights** button, like the audio section's: it says how many lights are on and opens the Lights\r\n  sheet with its tiles, All on and All off. The sheet now also shows the lighting scenes above the tiles, so\r\n  nothing is lost with the rows gone. Phones keep their Lights tab. Not yet tried on a panel.\r\n- **Staff can save scenes from the Lights sheet.** With Admin › Lighting › Groups › **Staff may save scenes from the\r\n  Lights sheet** on, the sheet gains **Save as scene**: set the lights, name the look, and it becomes a scene tile\r\n  that keeps every staff light as it was (on or off, level, colour; a light that does not answer is left out).\r\n  Saving under the same name replaces it, and staff can delete the scenes saved this way, up to 24 of them; scenes\r\n  built under Lighting › Scenes cannot be changed from a panel. An effect running on a light is kept with it. Off\r\n  by default, because a panel has no login. Not yet tried on a panel.\r\n- **Group tiles on the phone's Lights tab.** Admin › Lighting › Phone view › **Lights** gains **Group tiles** next to\r\n  the two lists: the tab then shows a large tile per light group and per floor zone (name, how many are on, a\r\n  switch and a level), and a tile opens onto its lights, one line each, with **‹** to go back. The lights hidden\r\n  and ordered on that page are respected. Not yet tried on a phone.\r\n- A lighting scene holds up to 256 lights (128 before).\r\n\r\n### Fixed\r\n\r\n- **The colour swatches send pure colours.** Red was #ff2a2a, a shade picked to look good on a screen: on an LED\r\n  it lit the green and blue channels at a sixth and came out washed. The swatches and the colour cycle's own\r\n  colours are now red #ff0000, green #00ff00, cyan #00ffff, blue #0000ff, purple #8000ff and pink #ff0080; orange\r\n  (#ff7a00) and amber (#ffb000) had no third channel in them and stay. Scenes saved with the old shades keep them\r\n  until they are saved again.\r\n\r\n### Changed\r\n\r\n- **A colour swatch sets the light to 100 %.** Tapping one of the eight swatches on a light or a group now sends\r\n  the colour together with full level, so the colour shows at its brightest; a level dimmed on purpose has to be\r\n  set again afterwards. The custom colour picker and the warm-to-cool slider leave the level as it is.",
-  "signature": "ed25519:MPgpYZeVivid69O9nT/gBviETOYPbiULH4z0QhQWC4Qqzi4CGR6gLpYnryGqtPBg5eSszMqBbzyr123h0BE4AA=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.10",
+  "summary": "## [1.7.10] - 2026-12-06\r\n\r\nRelease 1.7.10. Staff build, change and delete lighting scenes from the Lights sheet, a scene takes whole light\r\ngroups, and Matter pairing gets the Windows firewall rules it was missing. None of it has been tried on a panel or\r\na Windows server yet.\r\n\r\n### Added\r\n\r\n- **Staff build, change and delete lighting scenes from the Lights sheet.** With Admin › Lighting › Groups › **Staff\r\n  may build and change scenes from the Lights sheet** on, the sheet's **Edit scenes** opens the scene builder of\r\n  the Scenes tab with the lights shown to staff: tick the lights, pick some or all, set colour, level, white, an\r\n  effect, its tempo and a fade, **Try it** on the real lights, and save it as a button. Every control says in\r\n  plain words what it does, and a five-step guide heads the list. A scene in the list opens to be changed or\r\n  deleted, the ones an admin built included; a preset that does anything besides lights cannot be touched, a\r\n  light not shown to staff cannot be added, and at most 24 scenes can be made from the panels. **As the lights are\r\n  now** starts a scene from what the lights show, which replaces 1.7.9's Save as scene. Off by default, because a\r\n  panel has no login. The sheet is reached from the side pane, so this is not on phones. Not yet tried on a panel.\r\n- **Add a group to a scene.** The scene builder (Lighting › Scenes and the staff one) has an **Add a group** row\r\n  above the lights: a tap puts every light of a light group in the scene and picks them, so the next colour or\r\n  level goes to the group. Unticking a light in the list leaves it out, and the button reads how many of the\r\n  group are in (\"Patio · 5 of 6\"); a group that is fully in is taken out by the same button. **Pick a group**\r\n  stays for choosing which lights a change goes to without changing what is in the scene.\r\n\r\n### Fixed\r\n\r\n- **Matter pairing on a Windows server.** The Windows firewall drops inbound UDP it did not ask for, and nothing\r\n  opened it for Matter: a light waiting to be paired is found by its mDNS answers on UDP 5353, and a paired light\r\n  reports to the server on UDP 5540, so on Windows pairing ran out its 90 seconds without finding the light. The\r\n  server now adds both rules when Matter first starts, as it does for Govee's LAN port, and the installer adds\r\n  them as well; a rule that could not be added is named in the pairing error. Not yet run on a Windows server.",
+  "signature": "ed25519:YlVZiQbM2SCY4iMWvKk8Il7jRGaub1KWlrlMi2TD8gWCnZ0zbp1ZtMFGKQu7+yntLiEdYp2exIZIy1Jaw2XbBw=="
 }
