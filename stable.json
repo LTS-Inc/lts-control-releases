@@ -1,30 +1,25 @@
 {
   "channel": "stable",
-  "version": "1.7.10",
-  "released": "2026-12-06T22:57:37.192Z",
+  "version": "1.7.12",
+  "released": "2026-12-08T00:21:37.709Z",
   "assets": {
     "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.10/LTS-Control-1.7.10-macos-arm64.pkg",
-      "sha256": "2ba0a7ae0895130bbb90aff1a2534355c17c75d595569506f15991689e22f7c2",
-      "size": 104993102
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.12/LTS-Control-1.7.12-macos-arm64.pkg",
+      "sha256": "82904c70ad34a2dee0e6d248789632bb913a6d99827e2be189121aae6adc2fe9",
+      "size": 105422520
     },
     "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.10/LTS-Control-1.7.10-macos-x64.pkg",
-      "sha256": "22c2f9db4e83d6e1779663e67fa7300957c23f278fe417a20137977cf4ee938e",
-      "size": 113539191
-    },
-    "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.10/LTS-Control-Setup-1.7.10.exe",
-      "sha256": "82adacf7c3636be2c0a820eb38646a4c197ca28be2b2c58899f862731b24b0d0",
-      "size": 112510673
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.12/LTS-Control-1.7.12-macos-x64.pkg",
+      "sha256": "9d0ea9eda076e6fcddda59a0ca5ba5433be70531e70bf59a4ea292baa019174b",
+      "size": 122972815
     },
     "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.10/lts-control_1.7.10_amd64.deb",
-      "sha256": "a729dc9e885a7197fca486b6a69cc501224e9b68252b82cffdb4cbd674b684b1",
-      "size": 62813652
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.12/lts-control_1.7.12_amd64.deb",
+      "sha256": "87f6e793faeb60fad008b45c7f3ae45ffc139f2d697fef922d16027286ab3222",
+      "size": 62731472
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.10",
-  "summary": "## [1.7.10] - 2026-12-06\r\n\r\nRelease 1.7.10. Staff build, change and delete lighting scenes from the Lights sheet, a scene takes whole light\r\ngroups, and Matter pairing gets the Windows firewall rules it was missing. None of it has been tried on a panel or\r\na Windows server yet.\r\n\r\n### Added\r\n\r\n- **Staff build, change and delete lighting scenes from the Lights sheet.** With Admin › Lighting › Groups › **Staff\r\n  may build and change scenes from the Lights sheet** on, the sheet's **Edit scenes** opens the scene builder of\r\n  the Scenes tab with the lights shown to staff: tick the lights, pick some or all, set colour, level, white, an\r\n  effect, its tempo and a fade, **Try it** on the real lights, and save it as a button. Every control says in\r\n  plain words what it does, and a five-step guide heads the list. A scene in the list opens to be changed or\r\n  deleted, the ones an admin built included; a preset that does anything besides lights cannot be touched, a\r\n  light not shown to staff cannot be added, and at most 24 scenes can be made from the panels. **As the lights are\r\n  now** starts a scene from what the lights show, which replaces 1.7.9's Save as scene. Off by default, because a\r\n  panel has no login. The sheet is reached from the side pane, so this is not on phones. Not yet tried on a panel.\r\n- **Add a group to a scene.** The scene builder (Lighting › Scenes and the staff one) has an **Add a group** row\r\n  above the lights: a tap puts every light of a light group in the scene and picks them, so the next colour or\r\n  level goes to the group. Unticking a light in the list leaves it out, and the button reads how many of the\r\n  group are in (\"Patio · 5 of 6\"); a group that is fully in is taken out by the same button. **Pick a group**\r\n  stays for choosing which lights a change goes to without changing what is in the scene.\r\n\r\n### Fixed\r\n\r\n- **Matter pairing on a Windows server.** The Windows firewall drops inbound UDP it did not ask for, and nothing\r\n  opened it for Matter: a light waiting to be paired is found by its mDNS answers on UDP 5353, and a paired light\r\n  reports to the server on UDP 5540, so on Windows pairing ran out its 90 seconds without finding the light. The\r\n  server now adds both rules when Matter first starts, as it does for Govee's LAN port, and the installer adds\r\n  them as well; a rule that could not be added is named in the pairing error. Not yet run on a Windows server.",
-  "signature": "ed25519:bcG0yd3Sq62fi/uKTPfBiAQsFLTsHkyp6hThXGJkxcfTRlxtr4lc4XiZJCsjisrZGwzEqBQzqMAYxV2YSi2xBg=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.12",
+  "summary": "## [1.7.12] - 2026-12-07\r\n\r\nRelease 1.7.12 (there is no 1.7.11). Govee lights that read as offline while they are on the network: the LAN\r\nstatus reads and the cloud reads are both more patient, and a light whose address changed is found again. Not yet\r\nconfirmed on the venue that reported it.\r\n\r\n### Fixed\r\n\r\nGovee lights on the local LAN reading as offline while they are on the network. Not yet confirmed on the venue\r\nthat reported it.\r\n\r\n- **Status reads are spread out.** Every LAN light was asked for its state in the same millisecond; with sixty\r\n  lights that burst, and the burst of answers, loses packets on Wi-Fi, and a light that missed two in a row read\r\n  as offline with its controls greyed out. The lights are now asked one after another, 30 ms apart, each question\r\n  is repeated once when no answer comes, and a light reads as offline after three passes without an answer.\r\n- **A light whose address changed is found again by itself.** A light that got a new address from the router kept\r\n  being asked at the old one until someone pressed Scan, and Scan found it only if it answered multicast, which\r\n  many networks drop. Two minutes after a LAN light goes quiet (then every ten) the server now scans for it,\r\n  asking every address of its own networks directly, and keeps the new address.\r\n- **Scan asks the lights it knows directly.** Scan goes to every added light's last address as well as to\r\n  multicast, and sweeps every address of the server's networks whenever an added LAN light did not answer, not\r\n  only when nothing answered at all.\r\n- **One slow answer from Govee no longer takes a cloud light offline.** A single status read that timed out\r\n  marked the light offline and greyed out its controls. A cloud light now keeps what it last showed and reads as\r\n  offline after three failed reads in a row; when Govee does not answer at all the pass stops after three lights\r\n  instead of waiting out a timeout for each, a new pass never starts while one runs, the lights are read a quarter\r\n  of a second apart, and a request may take 15 seconds (8 before).\r\n- **\"Cannot read properties of null (reading 'data')\" on Scan.** Govee's API, or something between the server and\r\n  it, answered with a body that was not Govee's JSON. The message now says so, with the HTTP status and how the\r\n  answer starts, which tells a web filter's or proxy's page from an empty reply.",
+  "signature": "ed25519:RO4fOOd83/wofDG6rjROs9qchdivirsfm01b/XEEeDE5bg8rGG/rAZsQhHQyXaQsulysShoBFFHyQ3oVz8X/AA=="
 }
