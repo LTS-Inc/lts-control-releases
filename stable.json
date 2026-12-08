@@ -1,7 +1,7 @@
 {
   "channel": "stable",
   "version": "1.7.13",
-  "released": "2026-12-08T05:38:19.989Z",
+  "released": "2026-12-08T05:40:54.682Z",
   "assets": {
     "darwin-arm64": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.13/LTS-Control-1.7.13-macos-arm64.pkg",
@@ -13,6 +13,11 @@
       "sha256": "3dbb1db0eb762ecaab1398de3c01e0dd81f6837058994e3c17ec29c613eeeed8",
       "size": 122999212
     },
+    "win32-x64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.13/LTS-Control-Setup-1.7.13.exe",
+      "sha256": "830ce6e04ed67fe787522ca0e0858c0d06c60096548626c12d31c63a36cd6795",
+      "size": 112748539
+    },
     "linux-amd64-deb": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.13/lts-control_1.7.13_amd64.deb",
       "sha256": "8df9be7fbcd742fde7d9aba632af85cde58dacb12fc8fe574e37118ea7506de8",
@@ -21,5 +26,5 @@
   },
   "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.13",
   "summary": "# [1.7.13] - 2026-12-08\r\n\r\nRelease 1.7.13. The scene builder in three steps, presets in the top bar, the Govee cloud's request count where\r\nit can be seen, and a check that says where Matter pairing fails.\r\n\r\n### Added\r\n\r\n- Govee cloud: the requests left today are shown inside the Govee cloud section in Admin › Lighting › Govee, with\r\n  the day's allowance, the time Govee starts the count again (when Govee says it) and what is wrong with the cloud\r\n  at the moment (limit used up, key refused, no answer). Before, the count was only next to the section title\r\n  while the section was folded, so an open section showed nothing. Not yet looked at against a real Govee account.\r\n- Govee cloud: under the requests left, what this server sent since it started or since Govee's reset: status\r\n  reads, commands, lists, requests refused over the limit and requests without an answer. When Govee counted more\r\n  than the server sent, a line says how many came from something else using the same key. The count is kept in\r\n  memory, so a restart of the server starts it again. Not yet looked at against a real Govee account.\r\n- Matter: **Check Matter** in Admin › Lighting › Govee › Matter, for when pairing fails. The server listens about\r\n  10 seconds for devices waiting to be paired and says where the fault is: its own controller does not start, it\r\n  hears the light (so the network works and the fault is the pairing), or it hears nothing (the light's\r\n  announcements do not reach the server). It lists what it heard and the server's network adapters with IPv6 on\r\n  or off, and pairs nothing. Tried against simulated Matter devices only, not yet against a real light.\r\n- Staff screens: **Presets on the staff screen** in Admin › Settings › Staff screens puts the presets in the\r\n  sidebar (as before), as buttons in the top bar, or hides them from staff. In the top bar they are a new item,\r\n  Presets, of Top bar items, so they can be ordered or sent to the row under the bar like any other item; a\r\n  layout saved before gains the item at its end. Top-bar buttons are one line each (the description is the\r\n  tooltip, and progress shows while one runs). Hidden presets still run from buttons, schedules and triggers.\r\n  Kiosk, desktop and tablet only: phones keep their own list. Open panels pick the setting up after a reload.\r\n  Not yet looked at on a panel.\r\n\r\n### Changed\r\n\r\n- The scene builder is laid out as three numbered steps, on the staff Lights sheet and in Admin › Lighting ›\r\n  Scenes: **1 Name the scene**, **2 Choose the lights**, **3 Set the look**. The paragraphs of help are gone; each\r\n  step has one line saying what to do.\r\n  - Lights are listed by group. A group's button puts all its lights in the scene (and reads how many are in);\r\n    **Show lights** opens it to leave single lights out. On a staff panel the groups start folded, so a venue with\r\n    seventy lights is a dozen lines. **All** and **None** now tick every light or none.\r\n  - Step 3 starts with **Setting**: Whole scene, or one or more groups. A line under it says what the colour,\r\n    white and brightness set next go to. The separate \"Add a group\" and \"Pick a group\" rows are gone.\r\n  - The effect, its speed, the fade, **Ask before it runs** and **Copy from the lights now** (was Capture from the\r\n    lights) are under **More options**, folded on a staff panel until wanted or until the scene uses one of them.\r\n  - On a staff panel the scenes and the builder are no longer side by",
-  "signature": "ed25519:c9cVP2W5Sy8UNFAdBRY0iBOEvPPZcR8oYecY5YgAL4frVBYxp13354B8+nt2QRGS87nffxv41/NMTn6bQjt8DA=="
+  "signature": "ed25519:54yb3Bw0CwWWwZq6kM40l4tQjI9RbtkLJFgiKt+6IPFPAvyb/0gv5SVt2KyJaTfWhLrKzbqZuTQAVkw01ys3DA=="
 }
