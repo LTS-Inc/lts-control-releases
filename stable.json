@@ -1,30 +1,25 @@
 {
   "channel": "stable",
-  "version": "1.7.12",
-  "released": "2026-12-08T00:22:37.701Z",
+  "version": "1.7.13",
+  "released": "2026-12-08T05:38:19.989Z",
   "assets": {
     "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.12/LTS-Control-1.7.12-macos-arm64.pkg",
-      "sha256": "82904c70ad34a2dee0e6d248789632bb913a6d99827e2be189121aae6adc2fe9",
-      "size": 105422520
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.13/LTS-Control-1.7.13-macos-arm64.pkg",
+      "sha256": "f723559125e6b18bfea452a6188774c8b9c098902ff9777ba8da88dbbd5ff686",
+      "size": 114822603
     },
     "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.12/LTS-Control-1.7.12-macos-x64.pkg",
-      "sha256": "9d0ea9eda076e6fcddda59a0ca5ba5433be70531e70bf59a4ea292baa019174b",
-      "size": 122972815
-    },
-    "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.12/LTS-Control-Setup-1.7.12.exe",
-      "sha256": "14b6a45779ef32772f83b7293d4e166b7df290c234938a9e96366a84f6a25b4a",
-      "size": 112728761
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.13/LTS-Control-1.7.13-macos-x64.pkg",
+      "sha256": "3dbb1db0eb762ecaab1398de3c01e0dd81f6837058994e3c17ec29c613eeeed8",
+      "size": 122999212
     },
     "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.12/lts-control_1.7.12_amd64.deb",
-      "sha256": "87f6e793faeb60fad008b45c7f3ae45ffc139f2d697fef922d16027286ab3222",
-      "size": 62731472
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.13/lts-control_1.7.13_amd64.deb",
+      "sha256": "8df9be7fbcd742fde7d9aba632af85cde58dacb12fc8fe574e37118ea7506de8",
+      "size": 62764036
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.12",
-  "summary": "## [1.7.12] - 2026-12-07\r\n\r\nRelease 1.7.12 (there is no 1.7.11). Govee lights that read as offline while they are on the network: the LAN\r\nstatus reads and the cloud reads are both more patient, and a light whose address changed is found again. Not yet\r\nconfirmed on the venue that reported it.\r\n\r\n### Fixed\r\n\r\nGovee lights on the local LAN reading as offline while they are on the network. Not yet confirmed on the venue\r\nthat reported it.\r\n\r\n- **Status reads are spread out.** Every LAN light was asked for its state in the same millisecond; with sixty\r\n  lights that burst, and the burst of answers, loses packets on Wi-Fi, and a light that missed two in a row read\r\n  as offline with its controls greyed out. The lights are now asked one after another, 30 ms apart, each question\r\n  is repeated once when no answer comes, and a light reads as offline after three passes without an answer.\r\n- **A light whose address changed is found again by itself.** A light that got a new address from the router kept\r\n  being asked at the old one until someone pressed Scan, and Scan found it only if it answered multicast, which\r\n  many networks drop. Two minutes after a LAN light goes quiet (then every ten) the server now scans for it,\r\n  asking every address of its own networks directly, and keeps the new address.\r\n- **Scan asks the lights it knows directly.** Scan goes to every added light's last address as well as to\r\n  multicast, and sweeps every address of the server's networks whenever an added LAN light did not answer, not\r\n  only when nothing answered at all.\r\n- **One slow answer from Govee no longer takes a cloud light offline.** A single status read that timed out\r\n  marked the light offline and greyed out its controls. A cloud light now keeps what it last showed and reads as\r\n  offline after three failed reads in a row; when Govee does not answer at all the pass stops after three lights\r\n  instead of waiting out a timeout for each, a new pass never starts while one runs, the lights are read a quarter\r\n  of a second apart, and a request may take 15 seconds (8 before).\r\n- **\"Cannot read properties of null (reading 'data')\" on Scan.** Govee's API, or something between the server and\r\n  it, answered with a body that was not Govee's JSON. The message now says so, with the HTTP status and how the\r\n  answer starts, which tells a web filter's or proxy's page from an empty reply.",
-  "signature": "ed25519:7T9vzpzwfvnNyRICY84m+wRx5Ihd7nhmToJSuVQmJ+LQ4eT8czeTx5a6wYxtzjYbYUerDJK4P8LCtkKbef/1DQ=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.13",
+  "summary": "# [1.7.13] - 2026-12-08\r\n\r\nRelease 1.7.13. The scene builder in three steps, presets in the top bar, the Govee cloud's request count where\r\nit can be seen, and a check that says where Matter pairing fails.\r\n\r\n### Added\r\n\r\n- Govee cloud: the requests left today are shown inside the Govee cloud section in Admin › Lighting › Govee, with\r\n  the day's allowance, the time Govee starts the count again (when Govee says it) and what is wrong with the cloud\r\n  at the moment (limit used up, key refused, no answer). Before, the count was only next to the section title\r\n  while the section was folded, so an open section showed nothing. Not yet looked at against a real Govee account.\r\n- Govee cloud: under the requests left, what this server sent since it started or since Govee's reset: status\r\n  reads, commands, lists, requests refused over the limit and requests without an answer. When Govee counted more\r\n  than the server sent, a line says how many came from something else using the same key. The count is kept in\r\n  memory, so a restart of the server starts it again. Not yet looked at against a real Govee account.\r\n- Matter: **Check Matter** in Admin › Lighting › Govee › Matter, for when pairing fails. The server listens about\r\n  10 seconds for devices waiting to be paired and says where the fault is: its own controller does not start, it\r\n  hears the light (so the network works and the fault is the pairing), or it hears nothing (the light's\r\n  announcements do not reach the server). It lists what it heard and the server's network adapters with IPv6 on\r\n  or off, and pairs nothing. Tried against simulated Matter devices only, not yet against a real light.\r\n- Staff screens: **Presets on the staff screen** in Admin › Settings › Staff screens puts the presets in the\r\n  sidebar (as before), as buttons in the top bar, or hides them from staff. In the top bar they are a new item,\r\n  Presets, of Top bar items, so they can be ordered or sent to the row under the bar like any other item; a\r\n  layout saved before gains the item at its end. Top-bar buttons are one line each (the description is the\r\n  tooltip, and progress shows while one runs). Hidden presets still run from buttons, schedules and triggers.\r\n  Kiosk, desktop and tablet only: phones keep their own list. Open panels pick the setting up after a reload.\r\n  Not yet looked at on a panel.\r\n\r\n### Changed\r\n\r\n- The scene builder is laid out as three numbered steps, on the staff Lights sheet and in Admin › Lighting ›\r\n  Scenes: **1 Name the scene**, **2 Choose the lights**, **3 Set the look**. The paragraphs of help are gone; each\r\n  step has one line saying what to do.\r\n  - Lights are listed by group. A group's button puts all its lights in the scene (and reads how many are in);\r\n    **Show lights** opens it to leave single lights out. On a staff panel the groups start folded, so a venue with\r\n    seventy lights is a dozen lines. **All** and **None** now tick every light or none.\r\n  - Step 3 starts with **Setting**: Whole scene, or one or more groups. A line under it says what the colour,\r\n    white and brightness set next go to. The separate \"Add a group\" and \"Pick a group\" rows are gone.\r\n  - The effect, its speed, the fade, **Ask before it runs** and **Copy from the lights now** (was Capture from the\r\n    lights) are under **More options**, folded on a staff panel until wanted or until the scene uses one of them.\r\n  - On a staff panel the scenes and the builder are no longer side by",
+  "signature": "ed25519:c9cVP2W5Sy8UNFAdBRY0iBOEvPPZcR8oYecY5YgAL4frVBYxp13354B8+nt2QRGS87nffxv41/NMTn6bQjt8DA=="
 }
