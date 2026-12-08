@@ -1,7 +1,7 @@
 {
   "channel": "stable",
   "version": "1.7.12",
-  "released": "2026-12-08T00:21:37.709Z",
+  "released": "2026-12-08T00:22:37.701Z",
   "assets": {
     "darwin-arm64": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.12/LTS-Control-1.7.12-macos-arm64.pkg",
@@ -13,6 +13,11 @@
       "sha256": "9d0ea9eda076e6fcddda59a0ca5ba5433be70531e70bf59a4ea292baa019174b",
       "size": 122972815
     },
+    "win32-x64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.12/LTS-Control-Setup-1.7.12.exe",
+      "sha256": "14b6a45779ef32772f83b7293d4e166b7df290c234938a9e96366a84f6a25b4a",
+      "size": 112728761
+    },
     "linux-amd64-deb": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.12/lts-control_1.7.12_amd64.deb",
       "sha256": "87f6e793faeb60fad008b45c7f3ae45ffc139f2d697fef922d16027286ab3222",
@@ -21,5 +26,5 @@
   },
   "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.12",
   "summary": "## [1.7.12] - 2026-12-07\r\n\r\nRelease 1.7.12 (there is no 1.7.11). Govee lights that read as offline while they are on the network: the LAN\r\nstatus reads and the cloud reads are both more patient, and a light whose address changed is found again. Not yet\r\nconfirmed on the venue that reported it.\r\n\r\n### Fixed\r\n\r\nGovee lights on the local LAN reading as offline while they are on the network. Not yet confirmed on the venue\r\nthat reported it.\r\n\r\n- **Status reads are spread out.** Every LAN light was asked for its state in the same millisecond; with sixty\r\n  lights that burst, and the burst of answers, loses packets on Wi-Fi, and a light that missed two in a row read\r\n  as offline with its controls greyed out. The lights are now asked one after another, 30 ms apart, each question\r\n  is repeated once when no answer comes, and a light reads as offline after three passes without an answer.\r\n- **A light whose address changed is found again by itself.** A light that got a new address from the router kept\r\n  being asked at the old one until someone pressed Scan, and Scan found it only if it answered multicast, which\r\n  many networks drop. Two minutes after a LAN light goes quiet (then every ten) the server now scans for it,\r\n  asking every address of its own networks directly, and keeps the new address.\r\n- **Scan asks the lights it knows directly.** Scan goes to every added light's last address as well as to\r\n  multicast, and sweeps every address of the server's networks whenever an added LAN light did not answer, not\r\n  only when nothing answered at all.\r\n- **One slow answer from Govee no longer takes a cloud light offline.** A single status read that timed out\r\n  marked the light offline and greyed out its controls. A cloud light now keeps what it last showed and reads as\r\n  offline after three failed reads in a row; when Govee does not answer at all the pass stops after three lights\r\n  instead of waiting out a timeout for each, a new pass never starts while one runs, the lights are read a quarter\r\n  of a second apart, and a request may take 15 seconds (8 before).\r\n- **\"Cannot read properties of null (reading 'data')\" on Scan.** Govee's API, or something between the server and\r\n  it, answered with a body that was not Govee's JSON. The message now says so, with the HTTP status and how the\r\n  answer starts, which tells a web filter's or proxy's page from an empty reply.",
-  "signature": "ed25519:RO4fOOd83/wofDG6rjROs9qchdivirsfm01b/XEEeDE5bg8rGG/rAZsQhHQyXaQsulysShoBFFHyQ3oVz8X/AA=="
+  "signature": "ed25519:7T9vzpzwfvnNyRICY84m+wRx5Ihd7nhmToJSuVQmJ+LQ4eT8czeTx5a6wYxtzjYbYUerDJK4P8LCtkKbef/1DQ=="
 }
