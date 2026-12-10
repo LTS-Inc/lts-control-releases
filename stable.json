@@ -1,15 +1,15 @@
 {
   "channel": "stable",
-  "version": "1.7.15",
-  "released": "2026-12-10T20:28:15.031Z",
+  "version": "1.7.16",
+  "released": "2026-12-10T21:15:12.506Z",
   "assets": {
     "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.15/LTS-Control-Setup-1.7.15.exe",
-      "sha256": "cd223e98547bdb2fa9fff3e6503e09ca281da2a578090ebd0d87f3fec07fe37d",
-      "size": 112786087
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.16/LTS-Control-Setup-1.7.16.exe",
+      "sha256": "65380b83f0eb5747c08ddea636986541edc6dc97364d73013d39ca34781d5e35",
+      "size": 112542955
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.15",
-  "summary": "# [1.7.15] - 2026-12-10\r\n\r\nRelease 1.7.15. Matter pairing that finds its light among dozens waiting, and Govee cloud scenes sent in a\r\nburst.\r\n\r\n### Changed\r\n\r\n- Govee cloud: a scene reaches the lights faster. The first 60 commands go out at once and the rest at eleven a\r\n  second, twelve requests at a time; before, every command waited its turn at ten a second, five at a time. A\r\n  scene over 68 cloud lights (about 200 commands) is sent in about 13 seconds instead of 20, and with **Send\r\n  cloud lights fewer commands** ticked in about 7; most lights get their first command straight away. The burst\r\n  fills again in about five seconds without commands. If Govee refuses a command for speed, the server drops\r\n  back to the steady pace and sends it again. The numbers come from Govee's published limits (80 at once, then\r\n  12 a second, per account); not yet tried on a real account, and the day's request count is unchanged.\r\n\r\n### Fixed\r\n\r\n- Matter: pairing failed where many lights wait to be paired at once (43 at one venue). An 11-digit pairing code\r\n  tells its light apart only by 4 bits, so one code in sixteen lights fits several, and the code was tried on\r\n  whichever was heard first. The server now listens for a few seconds, takes the lights the code fits, and tries\r\n  the code on each in turn: the light picked in the list first (by its address), then the others on the\r\n  server's network, then those heard through a router. A light the code is not for refuses it at once; one\r\n  that does not answer is passed over. Up to eight are tried. Tested against simulated lights only.",
-  "signature": "ed25519:nbXV1PUjYfz9fLQ769Vzyc9tR/+Jx4TTBbhU0DMTNoVpdbZnOEo984TW6Axffk9cfFsWwnu+OVnRNyzALesuDQ=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.16",
+  "summary": "## [1.7.16] - 2026-12-10\r\n\r\nRelease 1.7.16. Matter no longer keeps records of lights it only heard, and a light paired here is not listed as\r\nwaiting.\r\n\r\n### Fixed\r\n\r\n- Matter: every pairing left two records of the light as \"waiting to be paired\" behind, in memory and in\r\n  `DATA_DIR/matter`, and nothing cleared them (about 0.7 MB a pairing in a measurement on simulated lights). The\r\n  server now forgets the devices it heard once a check or a pairing is done; a light still waiting is heard\r\n  again by the next one. Repeated checks did not grow memory before or after.\r\n- Matter: **Check Matter** listed a light as waiting to be paired for a while after this server had paired it,\r\n  and a later pairing could try its code on it. A light already paired here is now left out of both.",
+  "signature": "ed25519:qYqTLJzHINZ3+GdZ1O6QVrfd6l3D/Xfp3b3uzIeCJWXzJ87S0WVhOsCmBtLADdKFxsjJ3SOrDx9mLjvml3IeBQ=="
 }
