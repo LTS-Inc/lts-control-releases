@@ -1,15 +1,30 @@
 {
   "channel": "stable",
   "version": "1.7.17",
-  "released": "2026-12-10T22:06:37.189Z",
+  "released": "2026-12-10T22:10:10.852Z",
   "assets": {
+    "darwin-arm64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.17/LTS-Control-1.7.17-macos-arm64.pkg",
+      "sha256": "11d78ecc38315a6ee1e10bd51f7ebb7a4bd603ccff17d6ef0b0c5319c9ebb4f5",
+      "size": 106995247
+    },
+    "darwin-x64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.17/LTS-Control-1.7.17-macos-x64.pkg",
+      "sha256": "1b8b71d68e161a50abe1aa18c31a1722d1edfe8e910bf278ca57c4056c6d01ef",
+      "size": 115541298
+    },
     "win32-x64": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.17/LTS-Control-Setup-1.7.17.exe",
       "sha256": "8c2791a9ea6eefcf9e322851ae642dfd3a9aa3bc17f24192c1a391bbd84ad8a9",
       "size": 113638426
+    },
+    "linux-amd64-deb": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.17/lts-control_1.7.17_amd64.deb",
+      "sha256": "79aa7166479891e8d666ba0d7b834228b3d3210fcf77ee0e3da9018f387a5a90",
+      "size": 63489048
     }
   },
   "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.17",
   "summary": "## [1.7.17] - 2026-12-10\r\n\r\nRelease 1.7.17. The Govee account connection for lights without LAN Control, and Matter codes paired several at\r\na time.\r\n\r\n### Added\r\n\r\n- Matter: several lights paired in one go. The box in Admin › Lighting › Govee › Matter takes the lights' Matter\r\n  codes one a line, in any order, and **Pair** works through them. The server finds the light each code belongs\r\n  to and, when that light is already added, switches it to Matter instead of adding it a second time (told by\r\n  its LAN address, or by the hardware address in its IPv6 address). Codes that fail stay in the box with the\r\n  reason. The codes themselves still come from the Govee app or the lights' labels: a light does not give its\r\n  code out. Matching by hardware address assumes a Govee id ends in it; not yet seen on real lights.\r\n\r\n- Govee account: a fourth way to reach a Govee light, for the ones without LAN Control. With **Use the Govee\r\n  account** ticked and the account's email and password stored (Admin › Lighting › Govee › Govee account), the\r\n  server signs in as the Govee app does and sends on, off, brightness, colour and white straight to each light;\r\n  the lights report their own changes, so nothing is read on a timer. Commands cost none of the API key's daily\r\n  requests and do not queue. A light is switched to it under its **Connection**, or several at once with **Use\r\n  Govee account** on the ticked lights. Govee does not document this channel (it is the one the wez/govee2mqtt\r\n  and homebridge-govee projects worked out), so it can stop working without notice; the cloud key stays as the\r\n  other way, and Govee's own scenes still use it. The sign-in is kept encrypted for up to twelve hours, and a\r\n  refused sign-in is not tried again for 15 minutes. Tested against a simulated account only: not yet signed in\r\n  to a real Govee account, so the sign-in, the certificate and the connection to Govee's service are unproven.\r\n\r\n### Fixed\r\n\r\n- Matter: the **Matter log** under Check Matter held only the library's warnings (one line at a venue). It now\r\n  keeps the library's ordinary lines too, which say what a pairing and a connection to a paired light did.",
-  "signature": "ed25519:PhYsi9mgNZBB7yoN6gw20iK5kpoGflsdZPxTCe+p+ztGCOG5xfclxRzyaMIicngbDGLBptVFZeQiX5gszpv5AQ=="
+  "signature": "ed25519:oophA2r1EEtqP62ha703LIypdg8boFL/6rK9IzwjEGleGIJsv1SMQOxI61a+9Kdx0SXzZlB/aCdHPuwaamyvAg=="
 }
