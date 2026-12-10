@@ -1,7 +1,7 @@
 {
   "channel": "stable",
   "version": "1.7.14",
-  "released": "2026-12-10T06:14:19.090Z",
+  "released": "2026-12-10T06:16:04.876Z",
   "assets": {
     "darwin-arm64": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.14/LTS-Control-1.7.14-macos-arm64.pkg",
@@ -13,6 +13,11 @@
       "sha256": "8f30000ae84868b3f5b5b409cbb7019ef1fe81314f3bf0bca95e448bed17c1a4",
       "size": 114039201
     },
+    "win32-x64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.14/LTS-Control-Setup-1.7.14.exe",
+      "sha256": "4377e7ca048849035c4c4a31978e945751ecbde42efcbf8d9d170932b68e7ce2",
+      "size": 112774208
+    },
     "linux-amd64-deb": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.14/lts-control_1.7.14_amd64.deb",
       "sha256": "761d05aa0fc719b539c1670d6b82161b55ec2c6e399ebde518b7b1e99a495d5e",
@@ -21,5 +26,5 @@
   },
   "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.14",
   "summary": "## [1.7.14] - 2026-12-09\r\n\r\nRelease 1.7.14. Govee cloud scenes that reach every light, far fewer requests spent on anything but\r\ncommands, and a list of Govee lights that can be searched.\r\n\r\n### Added\r\n\r\n- Govee cloud: **Status reads of cloud lights a day** in Admin › Lighting › Govee sets how many of the day's\r\n  requests may go to reading the lights' state. 1,000 unless changed (it was 6,000, fixed): 68 cloud lights are\r\n  read about every hour and forty minutes. 0 reads each light once when the server starts and not again. The\r\n  section says how often the lights are read. Not yet tried on a real Govee account.\r\n- Govee cloud: **Send cloud lights fewer commands** leaves out the separate On before a colour, white or\r\n  brightness, which halves the requests of a scene that turns lights on. Off unless ticked, because some models\r\n  may stay dark when a colour reaches them while off. Not yet tried on real lights.\r\n- Admin › Lighting › Govee: the added lights are a grid of cells in name order, with **Find a light** (part of\r\n  a name, floor zone, model, address or connection, or \"offline\") and **Order** (name, floor zone, connection,\r\n  offline first). A cell shows the name, floor zone, state and the Staff tick; **Edit** opens its floor zone,\r\n  connection, name and Remove. The tick-all box ticks the lights shown, so a search and tick-all change just\r\n  those. Before, the lights were one long list of full forms in the order they were added. Looked at on the\r\n  demo's two lights, not yet on a venue's long list.\r\n- Matter: a failed pairing says which step stopped: the light was not found (step 1), it was found and did not\r\n  answer (step 2), or it took the code and could not be reached afterwards (step 3); also a refused code and a\r\n  light already in as many Matter systems as it allows. Before, every failure read \"Pairing did not complete\"\r\n  with the library's own text. Steps 2 and 3 were written from the library's error names and have not been seen\r\n  on a real light.\r\n- Matter: **Check Matter** marks a light that is heard from another network than the server's (its announcement\r\n  relayed by the router) and says pairing then needs the server on that network or UDP allowed both ways. It\r\n  also shows the **Matter log**, the library's lines from the last pairing and the check, with **Copy log**.\r\n- Troubleshooting has \"Matter on a UniFi network\": the Wi-Fi, network and firewall settings Matter depends on.\r\n  Ubiquiti publishes no Matter guide, so it follows its multicast articles; not yet confirmed at a venue.\r\n- Govee cloud: **Read scenes again** asks Govee for the lights' scene lists, for after scenes were added in the\r\n  Govee app.\r\n\r\n### Changed\r\n\r\n- Govee cloud: the lights' scene lists are kept on the server's disk. Before, every restart of the server or of\r\n  the plugin asked Govee for the list of every cloud light again.\r\n- Govee cloud: after a change to the Govee settings only lights never read yet are read. Before, every save read\r\n  every cloud light.\r\n- Govee cloud: a status read or a list Govee refuses is not sent again; the next round reads it. Only commands\r\n  are repeated.\r\n\r\n### Fixed\r\n\r\n- A scene over many Govee cloud lights reported most of them as failed (\"did not finish within 5000 ms\"). The\r\n  scene sent every light its commands at the same moment (three requests a light: on, colour, brightness; about\r\n  two hundred for seventy lights) and gave each light five seconds, which Govee's API does not manage under t",
-  "signature": "ed25519:ORQefhjyVKV8NqdB7NNeg+FTgySnEe55TJ0kQhCtzG1j5nRk/JhApwzLrh3K2Ab46Hh1HDDxyAXLDGAcGoWzAQ=="
+  "signature": "ed25519:wC/oP5sAzZTbjZF1vGgWLNxrrc6wkL10Akh+zAe20wr4OsY9fFSicXcQ/2QZ+om76Veg4RgPmv+eNPFNibcEDw=="
 }
