@@ -1,15 +1,15 @@
 {
   "channel": "stable",
-  "version": "1.7.16",
-  "released": "2026-12-10T21:15:12.506Z",
+  "version": "1.7.17",
+  "released": "2026-12-10T22:06:37.189Z",
   "assets": {
     "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.16/LTS-Control-Setup-1.7.16.exe",
-      "sha256": "65380b83f0eb5747c08ddea636986541edc6dc97364d73013d39ca34781d5e35",
-      "size": 112542955
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.17/LTS-Control-Setup-1.7.17.exe",
+      "sha256": "8c2791a9ea6eefcf9e322851ae642dfd3a9aa3bc17f24192c1a391bbd84ad8a9",
+      "size": 113638426
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.16",
-  "summary": "## [1.7.16] - 2026-12-10\r\n\r\nRelease 1.7.16. Matter no longer keeps records of lights it only heard, and a light paired here is not listed as\r\nwaiting.\r\n\r\n### Fixed\r\n\r\n- Matter: every pairing left two records of the light as \"waiting to be paired\" behind, in memory and in\r\n  `DATA_DIR/matter`, and nothing cleared them (about 0.7 MB a pairing in a measurement on simulated lights). The\r\n  server now forgets the devices it heard once a check or a pairing is done; a light still waiting is heard\r\n  again by the next one. Repeated checks did not grow memory before or after.\r\n- Matter: **Check Matter** listed a light as waiting to be paired for a while after this server had paired it,\r\n  and a later pairing could try its code on it. A light already paired here is now left out of both.",
-  "signature": "ed25519:qYqTLJzHINZ3+GdZ1O6QVrfd6l3D/Xfp3b3uzIeCJWXzJ87S0WVhOsCmBtLADdKFxsjJ3SOrDx9mLjvml3IeBQ=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.17",
+  "summary": "## [1.7.17] - 2026-12-10\r\n\r\nRelease 1.7.17. The Govee account connection for lights without LAN Control, and Matter codes paired several at\r\na time.\r\n\r\n### Added\r\n\r\n- Matter: several lights paired in one go. The box in Admin › Lighting › Govee › Matter takes the lights' Matter\r\n  codes one a line, in any order, and **Pair** works through them. The server finds the light each code belongs\r\n  to and, when that light is already added, switches it to Matter instead of adding it a second time (told by\r\n  its LAN address, or by the hardware address in its IPv6 address). Codes that fail stay in the box with the\r\n  reason. The codes themselves still come from the Govee app or the lights' labels: a light does not give its\r\n  code out. Matching by hardware address assumes a Govee id ends in it; not yet seen on real lights.\r\n\r\n- Govee account: a fourth way to reach a Govee light, for the ones without LAN Control. With **Use the Govee\r\n  account** ticked and the account's email and password stored (Admin › Lighting › Govee › Govee account), the\r\n  server signs in as the Govee app does and sends on, off, brightness, colour and white straight to each light;\r\n  the lights report their own changes, so nothing is read on a timer. Commands cost none of the API key's daily\r\n  requests and do not queue. A light is switched to it under its **Connection**, or several at once with **Use\r\n  Govee account** on the ticked lights. Govee does not document this channel (it is the one the wez/govee2mqtt\r\n  and homebridge-govee projects worked out), so it can stop working without notice; the cloud key stays as the\r\n  other way, and Govee's own scenes still use it. The sign-in is kept encrypted for up to twelve hours, and a\r\n  refused sign-in is not tried again for 15 minutes. Tested against a simulated account only: not yet signed in\r\n  to a real Govee account, so the sign-in, the certificate and the connection to Govee's service are unproven.\r\n\r\n### Fixed\r\n\r\n- Matter: the **Matter log** under Check Matter held only the library's warnings (one line at a venue). It now\r\n  keeps the library's ordinary lines too, which say what a pairing and a connection to a paired light did.",
+  "signature": "ed25519:PhYsi9mgNZBB7yoN6gw20iK5kpoGflsdZPxTCe+p+ztGCOG5xfclxRzyaMIicngbDGLBptVFZeQiX5gszpv5AQ=="
 }
