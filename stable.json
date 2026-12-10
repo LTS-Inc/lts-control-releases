@@ -1,15 +1,30 @@
 {
   "channel": "stable",
   "version": "1.7.18",
-  "released": "2026-12-10T22:53:57.805Z",
+  "released": "2026-12-10T22:56:42.073Z",
   "assets": {
+    "darwin-arm64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.18/LTS-Control-1.7.18-macos-arm64.pkg",
+      "sha256": "a11e6999f8d569819c2fede97d6f049adb74e68005d995f99ab301da5b3c543a",
+      "size": 116372479
+    },
+    "darwin-x64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.18/LTS-Control-1.7.18-macos-x64.pkg",
+      "sha256": "4efe9f4aa15e2aeb7ab26ec74f3470ddb8e1f2a7d019d419cf007e21aaf19c69",
+      "size": 115539492
+    },
     "win32-x64": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.18/LTS-Control-Setup-1.7.18.exe",
       "sha256": "630863d155b5654d3555a25fe6941d0d812813d8b891b288d6e836c8e1b2d409",
       "size": 113646635
+    },
+    "linux-amd64-deb": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.18/lts-control_1.7.18_amd64.deb",
+      "sha256": "8af93d8434c643a6a2741f9e1ada2a7e5a8acc44f8bade174cf22bbfbf30224b",
+      "size": 63490024
     }
   },
   "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.18",
   "summary": "## [1.7.18] - 2026-12-10\r\n\r\nRelease 1.7.18. The Govee account sign-in takes the verification code Govee emails.\r\n\r\n### Fixed\r\n\r\n- **Govee account: the sign-in now handles Govee's verification code.** Govee asks for a code it emails to the\r\n  account's address when a new device signs in, and the server had no way to give one: the sign-in failed with\r\n  \"Govee's app service answered .\" and nothing else. The server now asks Govee to email the code, the Govee\r\n  account section shows a **Verification code** field with **Sign in with code** and **Email a new code**, and\r\n  while it waits for the code it does not try again by itself (each try would send another email). The steps\r\n  follow what the govee2mqtt community worked out; they were tested against the built-in stand-in, not yet on a\r\n  real Govee account.\r\n- **Govee account: the sign-in is kept.** The server signed in again twice a day, and each sign-in could ask\r\n  for a new code. It now keeps the sign-in for as long as Govee takes its certificate and only reads the\r\n  account's list of lights again twice a day.\r\n- **Govee account: errors say which step failed** (sign in, hand out the certificate, list the lights) and\r\n  Govee's status number, also when Govee sends no text with it.",
-  "signature": "ed25519:k+8uQCFzNSOvTVmn6jmGAtl/LGJhyZ7LXV/GeBHtUSoylJ9IMkobliG92MbkJJg0buHG6fiVvgfErem/n+GCBw=="
+  "signature": "ed25519:RX4uxXfd0Xj64xEEmKOayp2SUxzyBMNFMfGLHKBetrPVhQ6R1tQSoesft6XUkdGNDXWHC1Gp2ASMQpBtLZUdCw=="
 }
