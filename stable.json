@@ -1,30 +1,25 @@
 {
   "channel": "stable",
-  "version": "1.7.20",
-  "released": "2026-12-14T01:46:40.125Z",
+  "version": "1.7.21",
+  "released": "2026-12-14T02:56:25.653Z",
   "assets": {
     "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.20/LTS-Control-1.7.20-macos-arm64.pkg",
-      "sha256": "337951cf0e9429d1941707e62cf1fdd726381ce14fbb8c16cba5f436774d2c61",
-      "size": 109716210
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.21/LTS-Control-1.7.21-macos-arm64.pkg",
+      "sha256": "35ba029c10c6f43c7bf9d615eb3518faeef589fc54edf05ee31024b2cd7cab67",
+      "size": 109569198
     },
     "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.20/LTS-Control-1.7.20-macos-x64.pkg",
-      "sha256": "caa692faf6f16b6d60b67a29d56dc91fe8eea70914945e4d40464262a70ae8f9",
-      "size": 118102535
-    },
-    "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.20/LTS-Control-Setup-1.7.20.exe",
-      "sha256": "d7e1fc897dd2b187be74d716c63b449a58127dd381f81bee6428fd75301253a1",
-      "size": 115159002
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.21/LTS-Control-1.7.21-macos-x64.pkg",
+      "sha256": "c6562e44f89bc05d119a8af0630c52052216711e9b467a06e36a44d9e1b408dc",
+      "size": 127114917
     },
     "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.20/lts-control_1.7.20_amd64.deb",
-      "sha256": "af865e9e35ec2faca1d69a841a8552334c56a2da59ce05225b28ed4e8f1b970d",
-      "size": 65365160
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.21/lts-control_1.7.21_amd64.deb",
+      "sha256": "e6d87147b24b48edbef5f1c33d7c81ad081dd34c23259b6c0448bea590a0f84b",
+      "size": 65757108
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.20",
-  "summary": "## [1.7.20] - 2026-12-14\r\n\r\nRelease 1.7.20. NovaStar processors over their own USB port.\r\n\r\n### Added\r\n\r\n- **NovaStar over USB.** A NovaStar processor's USB Type-B port is a libusb device (\"Nova ProHD\",\r\n  0483:5720), not a COM port, so no serial port ever appears for it. Entering `usb` as the device's address\r\n  now opens that port directly and sends the same commands. Experimental: NovaStar does not publish how\r\n  its USB port carries the protocol, and on Windows the libusbK runtime is needed beside NovaLCT's driver.\r\n  See [`docs/led-processors.md`](docs/led-processors.md#the-processors-usb-port).",
-  "signature": "ed25519:Am32nNM1w/50cVBWNtQb2Xq8xS50u9gUaMfCvR+7CQdDRXUjGvvWS4eSDP9MjLG8j/nDMLt3SQsMUnXPWiRwAw=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.21",
+  "summary": "## [1.7.21] - 2026-12-14\r\n\r\nRelease 1.7.21. An LED wall powers from the TV it is assigned to.\r\n\r\n### Added\r\n\r\n- **LED wall as a TV.** A processor's card lists **TVs on this wall**: tick the TV (decoder) that feeds the\r\n  wall and its On / Off on the staff screen, \"all TVs\" power and power steps send the processor's On / Off\r\n  instead of HDMI-CEC. The VC4's brightness, presets and On / Off are confirmed on a real unit over USB.\r\n\r\n### Fixed\r\n\r\n- **Control devices › Test** tests what the form shows: an address or model typed but not yet saved is saved\r\n  first, instead of the test running against the old values.",
+  "signature": "ed25519:UdyBqBxH9Sffxal+Gly1OHjC14IeKU8ulodJFImJyDImTLFZVWUo1idJmfc5hWeIUYDl3DqtO8TGpn9ikhb4BQ=="
 }
