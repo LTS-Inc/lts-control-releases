@@ -1,7 +1,7 @@
 {
   "channel": "stable",
   "version": "1.7.21",
-  "released": "2026-12-14T02:56:25.653Z",
+  "released": "2026-12-14T02:57:36.098Z",
   "assets": {
     "darwin-arm64": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.21/LTS-Control-1.7.21-macos-arm64.pkg",
@@ -13,6 +13,11 @@
       "sha256": "c6562e44f89bc05d119a8af0630c52052216711e9b467a06e36a44d9e1b408dc",
       "size": 127114917
     },
+    "win32-x64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.21/LTS-Control-Setup-1.7.21.exe",
+      "sha256": "62f48919c7c178789fde912d9ebfca7041cc60316da77877d2317530b68f64d7",
+      "size": 115394557
+    },
     "linux-amd64-deb": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.21/lts-control_1.7.21_amd64.deb",
       "sha256": "e6d87147b24b48edbef5f1c33d7c81ad081dd34c23259b6c0448bea590a0f84b",
@@ -21,5 +26,5 @@
   },
   "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.21",
   "summary": "## [1.7.21] - 2026-12-14\r\n\r\nRelease 1.7.21. An LED wall powers from the TV it is assigned to.\r\n\r\n### Added\r\n\r\n- **LED wall as a TV.** A processor's card lists **TVs on this wall**: tick the TV (decoder) that feeds the\r\n  wall and its On / Off on the staff screen, \"all TVs\" power and power steps send the processor's On / Off\r\n  instead of HDMI-CEC. The VC4's brightness, presets and On / Off are confirmed on a real unit over USB.\r\n\r\n### Fixed\r\n\r\n- **Control devices › Test** tests what the form shows: an address or model typed but not yet saved is saved\r\n  first, instead of the test running against the old values.",
-  "signature": "ed25519:UdyBqBxH9Sffxal+Gly1OHjC14IeKU8ulodJFImJyDImTLFZVWUo1idJmfc5hWeIUYDl3DqtO8TGpn9ikhb4BQ=="
+  "signature": "ed25519:dEdqEryAsumfER/KsLC1JB6IVYftHNrLUy2p/2W0DQgyhjWoVzK0CK4umLmanIGK6UP6VzWw+E4gxJ/Tba4xBw=="
 }
