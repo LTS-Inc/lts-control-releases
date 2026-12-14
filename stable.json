@@ -1,30 +1,15 @@
 {
   "channel": "stable",
-  "version": "1.7.18",
-  "released": "2026-12-10T22:56:42.073Z",
+  "version": "1.7.19",
+  "released": "2026-12-14T00:47:07.951Z",
   "assets": {
-    "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.18/LTS-Control-1.7.18-macos-arm64.pkg",
-      "sha256": "a11e6999f8d569819c2fede97d6f049adb74e68005d995f99ab301da5b3c543a",
-      "size": 116372479
-    },
-    "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.18/LTS-Control-1.7.18-macos-x64.pkg",
-      "sha256": "4efe9f4aa15e2aeb7ab26ec74f3470ddb8e1f2a7d019d419cf007e21aaf19c69",
-      "size": 115539492
-    },
     "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.18/LTS-Control-Setup-1.7.18.exe",
-      "sha256": "630863d155b5654d3555a25fe6941d0d812813d8b891b288d6e836c8e1b2d409",
-      "size": 113646635
-    },
-    "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.18/lts-control_1.7.18_amd64.deb",
-      "sha256": "8af93d8434c643a6a2741f9e1ada2a7e5a8acc44f8bade174cf22bbfbf30224b",
-      "size": 63490024
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.19/LTS-Control-Setup-1.7.19.exe",
+      "sha256": "317754182ebe16d244619cabba8628ebc0b76cc54bc453262ba197dbdfdc3d27",
+      "size": 113488015
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.18",
-  "summary": "## [1.7.18] - 2026-12-10\r\n\r\nRelease 1.7.18. The Govee account sign-in takes the verification code Govee emails.\r\n\r\n### Fixed\r\n\r\n- **Govee account: the sign-in now handles Govee's verification code.** Govee asks for a code it emails to the\r\n  account's address when a new device signs in, and the server had no way to give one: the sign-in failed with\r\n  \"Govee's app service answered .\" and nothing else. The server now asks Govee to email the code, the Govee\r\n  account section shows a **Verification code** field with **Sign in with code** and **Email a new code**, and\r\n  while it waits for the code it does not try again by itself (each try would send another email). The steps\r\n  follow what the govee2mqtt community worked out; they were tested against the built-in stand-in, not yet on a\r\n  real Govee account.\r\n- **Govee account: the sign-in is kept.** The server signed in again twice a day, and each sign-in could ask\r\n  for a new code. It now keeps the sign-in for as long as Govee takes its certificate and only reads the\r\n  account's list of lights again twice a day.\r\n- **Govee account: errors say which step failed** (sign in, hand out the certificate, list the lights) and\r\n  Govee's status number, also when Govee sends no text with it.",
-  "signature": "ed25519:RX4uxXfd0Xj64xEEmKOayp2SUxzyBMNFMfGLHKBetrPVhQ6R1tQSoesft6XUkdGNDXWHC1Gp2ASMQpBtLZUdCw=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.19",
+  "summary": "## [1.7.19] - 2026-12-14\r\n\r\nRelease 1.7.19. QSC MP-M audio processors and NovaStar LED processors.\r\n\r\n### Added\r\n\r\n- **NovaStar LED processors.** Control devices › + Add device › NovaStar LED processor adds a VX400 Pro /\r\n  VX600 Pro / VX1000 Pro / VX2000 Pro, a VC2 / VC4 / VC6 / VC10 / VC16 / VC24 or a VX400 / VX600 / VX1000, reached by IP address or by the\r\n  serial port its RS-232 or USB cable lands on. Its card sets screen brightness and loads presets; on the\r\n  VX400 family it also switches each layer's input, freezes or blacks out the picture and shows test\r\n  patterns. The same commands are an \"LED processor\" step for presets, schedules and buttons. Each model\r\n  offers only what NovaStar's protocol documents for it; the VC series has no published protocol and uses the\r\n  frames the others share, unverified. **On and Off** buttons on the card (and an \"LED processor: Turn on /\r\n  off\" step) send what the admin picks under Presets and On / Off: On can load a preset and set a\r\n  brightness, Off blacks the picture out, dims to 0 % or loads a preset. The same section names the\r\n  processor's presets, and the names show on the preset buttons and in preset steps. Built against a stand-in, not yet run on a real processor: see\r\n  [`docs/led-processors.md`](docs/led-processors.md).\r\n- **QSC MP-M40 / MP-M80 audio processors.** A QSC MP-M is added under Control devices › + Add device › QSC MP-M\r\n  (port 17999) and then works on the screens an AtlasIED Atmosphere uses: zone faders, sources, mute, ±3 dB,\r\n  scenes and signal bars on the Audio pane, the sidebar and the phone, virtual audio controllers, zone links,\r\n  presets and schedules. Its card under Admin › Audio takes the External Control Password and the names of\r\n  its zones and sources, which the mixer does not send. Mute uses the mixer's Silence source (the level stays\r\n  and pages still play), a ±3 dB trim moves the level by 4 %, and readouts show percent only; the Sources and\r\n  Messages tabs are left out because the mixer's protocol has neither. Built from QSC's protocol guide and\r\n  tested against a built-in stand-in mixer, not yet on a real MP-M. See `docs/audio-setup.md`.",
+  "signature": "ed25519:Dk1UEbchn7Dhkw6Uyj/L3j69sMeeNkg8Pi9AoM+qE1miTIxibIcXL0SdzI8SkG5y2RXpc5UAm4Al8RXQ1sw4DA=="
 }
