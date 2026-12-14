@@ -1,30 +1,15 @@
 {
   "channel": "stable",
-  "version": "1.7.19",
-  "released": "2026-12-14T00:47:39.503Z",
+  "version": "1.7.20",
+  "released": "2026-12-14T01:45:33.822Z",
   "assets": {
-    "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.19/LTS-Control-1.7.19-macos-arm64.pkg",
-      "sha256": "3083a4b97301ce77fcc4a888d440854bddae36690e0928b3f3696b6907e8d0be",
-      "size": 107119352
-    },
-    "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.19/LTS-Control-1.7.19-macos-x64.pkg",
-      "sha256": "8275c9368328cba32fc00281c799eebd9b1a7fc77d7f99748e9155980656b473",
-      "size": 115825323
-    },
     "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.19/LTS-Control-Setup-1.7.19.exe",
-      "sha256": "317754182ebe16d244619cabba8628ebc0b76cc54bc453262ba197dbdfdc3d27",
-      "size": 113488015
-    },
-    "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.19/lts-control_1.7.19_amd64.deb",
-      "sha256": "f70412ba9c1fb440868d7917dd3ecd2eb73a6045f8284a52eb2f27ee98225248",
-      "size": 63930456
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.20/LTS-Control-Setup-1.7.20.exe",
+      "sha256": "d7e1fc897dd2b187be74d716c63b449a58127dd381f81bee6428fd75301253a1",
+      "size": 115159002
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.19",
-  "summary": "## [1.7.19] - 2026-12-14\r\n\r\nRelease 1.7.19. QSC MP-M audio processors and NovaStar LED processors.\r\n\r\n### Added\r\n\r\n- **NovaStar LED processors.** Control devices › + Add device › NovaStar LED processor adds a VX400 Pro /\r\n  VX600 Pro / VX1000 Pro / VX2000 Pro, a VC2 / VC4 / VC6 / VC10 / VC16 / VC24 or a VX400 / VX600 / VX1000, reached by IP address or by the\r\n  serial port its RS-232 or USB cable lands on. Its card sets screen brightness and loads presets; on the\r\n  VX400 family it also switches each layer's input, freezes or blacks out the picture and shows test\r\n  patterns. The same commands are an \"LED processor\" step for presets, schedules and buttons. Each model\r\n  offers only what NovaStar's protocol documents for it; the VC series has no published protocol and uses the\r\n  frames the others share, unverified. **On and Off** buttons on the card (and an \"LED processor: Turn on /\r\n  off\" step) send what the admin picks under Presets and On / Off: On can load a preset and set a\r\n  brightness, Off blacks the picture out, dims to 0 % or loads a preset. The same section names the\r\n  processor's presets, and the names show on the preset buttons and in preset steps. Built against a stand-in, not yet run on a real processor: see\r\n  [`docs/led-processors.md`](docs/led-processors.md).\r\n- **QSC MP-M40 / MP-M80 audio processors.** A QSC MP-M is added under Control devices › + Add device › QSC MP-M\r\n  (port 17999) and then works on the screens an AtlasIED Atmosphere uses: zone faders, sources, mute, ±3 dB,\r\n  scenes and signal bars on the Audio pane, the sidebar and the phone, virtual audio controllers, zone links,\r\n  presets and schedules. Its card under Admin › Audio takes the External Control Password and the names of\r\n  its zones and sources, which the mixer does not send. Mute uses the mixer's Silence source (the level stays\r\n  and pages still play), a ±3 dB trim moves the level by 4 %, and readouts show percent only; the Sources and\r\n  Messages tabs are left out because the mixer's protocol has neither. Built from QSC's protocol guide and\r\n  tested against a built-in stand-in mixer, not yet on a real MP-M. See `docs/audio-setup.md`.",
-  "signature": "ed25519:5MpxziCkYUYO0hrB/sOLFP53cNZ7/4wSWnIcq8QawF9yZWyQ/09GimKrw37gDkS0hf15L1OiPDUo5q8YU2a5Dw=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.20",
+  "summary": "## [1.7.20] - 2026-12-14\r\n\r\nRelease 1.7.20. NovaStar processors over their own USB port.\r\n\r\n### Added\r\n\r\n- **NovaStar over USB.** A NovaStar processor's USB Type-B port is a libusb device (\"Nova ProHD\",\r\n  0483:5720), not a COM port, so no serial port ever appears for it. Entering `usb` as the device's address\r\n  now opens that port directly and sends the same commands. Experimental: NovaStar does not publish how\r\n  its USB port carries the protocol, and on Windows the libusbK runtime is needed beside NovaLCT's driver.\r\n  See [`docs/led-processors.md`](docs/led-processors.md#the-processors-usb-port).",
+  "signature": "ed25519:VRjRQ228pCB0iItrCYYFdn40CUB8Wyr8RJYdu6CCeLU/aBsXauZMcX8hXidOFT00epmuKwmwpaa+9L+54TE6Dg=="
 }
