@@ -1,30 +1,15 @@
 {
   "channel": "stable",
-  "version": "1.7.21",
-  "released": "2026-12-14T02:57:36.098Z",
+  "version": "1.7.23",
+  "released": "2026-12-15T23:01:52.521Z",
   "assets": {
-    "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.21/LTS-Control-1.7.21-macos-arm64.pkg",
-      "sha256": "35ba029c10c6f43c7bf9d615eb3518faeef589fc54edf05ee31024b2cd7cab67",
-      "size": 109569198
-    },
-    "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.21/LTS-Control-1.7.21-macos-x64.pkg",
-      "sha256": "c6562e44f89bc05d119a8af0630c52052216711e9b467a06e36a44d9e1b408dc",
-      "size": 127114917
-    },
     "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.21/LTS-Control-Setup-1.7.21.exe",
-      "sha256": "62f48919c7c178789fde912d9ebfca7041cc60316da77877d2317530b68f64d7",
-      "size": 115394557
-    },
-    "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.21/lts-control_1.7.21_amd64.deb",
-      "sha256": "e6d87147b24b48edbef5f1c33d7c81ad081dd34c23259b6c0448bea590a0f84b",
-      "size": 65757108
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.23/LTS-Control-Setup-1.7.23.exe",
+      "sha256": "26bdab0835dd0fe53086fee4f60386fc87e7ace612e6ce7c426d5ea3ce9389af",
+      "size": 115168098
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.21",
-  "summary": "## [1.7.21] - 2026-12-14\r\n\r\nRelease 1.7.21. An LED wall powers from the TV it is assigned to.\r\n\r\n### Added\r\n\r\n- **LED wall as a TV.** A processor's card lists **TVs on this wall**: tick the TV (decoder) that feeds the\r\n  wall and its On / Off on the staff screen, \"all TVs\" power and power steps send the processor's On / Off\r\n  instead of HDMI-CEC. The VC4's brightness, presets and On / Off are confirmed on a real unit over USB.\r\n\r\n### Fixed\r\n\r\n- **Control devices › Test** tests what the form shows: an address or model typed but not yet saved is saved\r\n  first, instead of the test running against the old values.",
-  "signature": "ed25519:dEdqEryAsumfER/KsLC1JB6IVYftHNrLUy2p/2W0DQgyhjWoVzK0CK4umLmanIGK6UP6VzWw+E4gxJ/Tba4xBw=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.23",
+  "summary": "## [1.7.23] - 2026-12-15\r\n\r\nRelease 1.7.23. NovaStar MCTRL sending controllers join the LED processors.\r\n\r\n### Added\r\n\r\n- **NovaStar MCTRL sending controllers** (MCTRL300, MCTRL600, MCTRL660, MCTRL660 PRO, MCTRL700, MCTRL4K,\r\n  MCTRL R5) can be added as an LED processor under Admin › Control devices: brightness, black out, freeze\r\n  and On / Off, from the card, from preset / schedule / button steps, and from a TV the wall is assigned to.\r\n  A controller has no presets, so none are offered. By USB (a COM port on the MCTRL300) or by IP address on\r\n  the models with an Ethernet control port. Not yet run on a real MCTRL: see `docs/led-processors.md`.\r\n\r\n## [1.7.22] - 2026-12-15\r\n\r\nRelease 1.7.22. The Devices status strip stops counting server restarts as drops.\r\n\r\n### Fixed\r\n\r\n- **Devices › status strip** no longer shows a steady endpoint as patchy. Each server restart (an install,\r\n  an update) used to leave a grey notch, and a red sliver while the server reconnected to the controller;\r\n  the strip now ignores the drops a restart causes and only draws a server stop long enough to see. Real\r\n  drops and long outages still show.",
+  "signature": "ed25519:2t0z1HMb2XOZZ5F4OSwJ2fi7Hr40+mFewZrb+olgeBhbfIFEvf5tvTBeYDKLhorevx581ajrA/zSdxqg4P0vBw=="
 }
