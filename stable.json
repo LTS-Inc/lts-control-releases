@@ -1,7 +1,7 @@
 {
   "channel": "stable",
   "version": "1.7.24",
-  "released": "2026-12-16T20:44:43.894Z",
+  "released": "2026-12-16T20:46:18.539Z",
   "assets": {
     "darwin-arm64": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.24/LTS-Control-1.7.24-macos-arm64.pkg",
@@ -13,6 +13,11 @@
       "sha256": "2d3919c85e631a9f05d1c881ddad0f0f68a10d886802229d41b2dceda5a4f468",
       "size": 118147535
     },
+    "win32-x64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.24/LTS-Control-Setup-1.7.24.exe",
+      "sha256": "f780c1bd121715dc53e6998a6d75a5ea1eff5cbef8fd31b5c6570b8ce904dbfc",
+      "size": 115423378
+    },
     "linux-amd64-deb": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.24/lts-control_1.7.24_amd64.deb",
       "sha256": "e43d0e685458104d6a0bb6b7ce8e27d29115ef41a3cf80f89d422d3a81fee75e",
@@ -21,5 +26,5 @@
   },
   "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.24",
   "summary": "## [1.7.24] - 2026-12-16\r\n\r\nRelease 1.7.24. A Presets button for the top bar, an easier Lights screen, and effects on Govee account lights.\r\n\r\n### Added\r\n\r\n- **Presets button.** Settings › Staff screens › Presets on the staff screen gains **One Presets button in\r\n  the top bar**: the top bar shows a single Presets button, and a tap opens the presets in a panel with their\r\n  progress. Place it with the Presets item of Top bar items, like the preset buttons.\r\n- **Lights screen, easier to read.** On the full-screen Lights pane:\r\n  - **All on** is a large green button and **All off** a large red one; All off asks for a second tap.\r\n  - Each tile's on / off is a switch: green when on, an empty outline when off.\r\n  - The round colour dot is a square swatch of the colour the lights show, and the level slider takes that\r\n    colour, so a red or green light no longer looks like an offline / online lamp.\r\n  - Each tile shows its level as a number.\r\n  - Lights that do not answer are named once, in a line at the top.\r\n  - With lights in two or more floor zones, a row of area chips shows one area's tiles at a time.\r\n  - The scene last set on this panel stays highlighted (\"Now\") until a light is changed by hand.\r\n  - **All lit lights** sets the level of every light that is on.\r\n  - The scene buttons are small, as wide as their names, instead of half-width bars.\r\n\r\n### Fixed\r\n\r\n- **Effects on Govee account lights.** A light reached through the Govee account was treated as taking no\r\n  effects, so a scene with a strobe, pulse, colour cycle, colour fade, rainbow or chase set its colour and then\r\n  stood still. Account lights now play effects change by change, at the Govee effect pace (about a command a\r\n  second), like LAN lights. Lights on the Govee cloud API key still only play an effect their own scene list has.\r\n- **A scene says when lights skipped its effect.** The result of a scene or a light change now ends with\r\n  \"effect not played by N: …\" naming the lights that took the colour and level but cannot play the effect.\r\n- **Lighting › Govee › Use Govee account** now says which light failed and why, instead of \"1 failed\". Before\r\n  refusing a light the account's list is read again, so a light put in the Govee app a moment ago is found.",
-  "signature": "ed25519:gXufIFCOMXRe2jOaWxNiKp816qqKRpzximqs/a0Tr0jpcrvlTLLxm2BcQiSDmsfUJvKNPPKS4pAfh82EberxBA=="
+  "signature": "ed25519:CJOZD9awNzZOOxq11BbB/VzTf8liDGld5hnL4InXFBqzsUXwwUH1vFnpC5oucGK3DrCrM2bO9zSrM1I48RnRDg=="
 }
