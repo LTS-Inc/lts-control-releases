@@ -1,30 +1,15 @@
 {
   "channel": "stable",
-  "version": "1.7.25",
-  "released": "2026-12-16T22:04:44.125Z",
+  "version": "1.7.26",
+  "released": "2026-12-16T22:51:41.335Z",
   "assets": {
-    "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.25/LTS-Control-1.7.25-macos-arm64.pkg",
-      "sha256": "a938b26dd68b9e5c995d8fb185400d9fd5da28765cde17d4952e3aee9eb8a80e",
-      "size": 109610090
-    },
-    "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.25/LTS-Control-1.7.25-macos-x64.pkg",
-      "sha256": "378a02d50de4081a1cb97d9dcd548de34d62c5f57673ce7aedfda89f9634c912",
-      "size": 127155616
-    },
     "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.25/LTS-Control-Setup-1.7.25.exe",
-      "sha256": "d0aaf17cfa0d878a799c5b95abb7ea12213d82765fdc5b8b10eab77c6affa2a4",
-      "size": 115428311
-    },
-    "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.25/lts-control_1.7.25_amd64.deb",
-      "sha256": "11c306b34275ec95418f038b87fd14c33f68f0bc477a29e1d8711206b532c43c",
-      "size": 65390900
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.26/LTS-Control-Setup-1.7.26.exe",
+      "sha256": "14c99e5e859b560d37d05217fdc69ab8c9e363b58eec74fd1c02fdb5270d9e0a",
+      "size": 115440779
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.25",
-  "summary": "## [1.7.25] - 2026-12-16\r\n\r\nRelease 1.7.25. The Lights screen's area chips can be switched off, and its switches are smaller.\r\n\r\n### Changed\r\n\r\n- **Lights screen › area chips** can be switched off (Lighting › Groups › Area chips on the Lights sheet), and\r\n  no longer show when they would only repeat the tiles: when every floor zone holds a single tile.\r\n- **Lights screen › on / off switches** are smaller.",
-  "signature": "ed25519:bZDDyx0HSQhzshtgPnxUy184kjmf3Qj6bx4O2clro2DaYQcUI8pla42blmin5V7/AWMKZhEFQHBp8SqGFuP6Ag=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.26",
+  "summary": "## [1.7.26] - 2026-12-16\r\n\r\nRelease 1.7.26. 360° fisheye cameras are dewarped on the staff screens, with pan, tilt and zoom.\r\n\r\n### Added\r\n\r\n- **360° cameras, dewarped.** A video stream widget gains **Lens: 360° fisheye**: the round picture of a dome\r\n  camera becomes a normal view, drawn in the browser by a WebGL shader over the stream the server already\r\n  relays (no extra server load, still WebRTC or MJPEG). The admin sets how the camera is mounted, checks the\r\n  image circle against the live picture and drags an aiming picture to the opening view; staff open the widget\r\n  full size and pan, tilt and zoom on their own (drag, wheel, pinch, buttons, arrow keys).",
+  "signature": "ed25519:AF4XWOiFLDBJB36n0p0bdEgZU728ieFlpzqnFKps/2meu7zalBsPUht0+y8eXAhDbaqwwx6HKHDPM1x73VCgAg=="
 }
