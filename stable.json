@@ -1,7 +1,7 @@
 {
   "channel": "stable",
   "version": "1.7.25",
-  "released": "2026-12-16T22:03:35.764Z",
+  "released": "2026-12-16T22:04:44.125Z",
   "assets": {
     "darwin-arm64": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.25/LTS-Control-1.7.25-macos-arm64.pkg",
@@ -13,6 +13,11 @@
       "sha256": "378a02d50de4081a1cb97d9dcd548de34d62c5f57673ce7aedfda89f9634c912",
       "size": 127155616
     },
+    "win32-x64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.25/LTS-Control-Setup-1.7.25.exe",
+      "sha256": "d0aaf17cfa0d878a799c5b95abb7ea12213d82765fdc5b8b10eab77c6affa2a4",
+      "size": 115428311
+    },
     "linux-amd64-deb": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.25/lts-control_1.7.25_amd64.deb",
       "sha256": "11c306b34275ec95418f038b87fd14c33f68f0bc477a29e1d8711206b532c43c",
@@ -21,5 +26,5 @@
   },
   "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.25",
   "summary": "## [1.7.25] - 2026-12-16\r\n\r\nRelease 1.7.25. The Lights screen's area chips can be switched off, and its switches are smaller.\r\n\r\n### Changed\r\n\r\n- **Lights screen › area chips** can be switched off (Lighting › Groups › Area chips on the Lights sheet), and\r\n  no longer show when they would only repeat the tiles: when every floor zone holds a single tile.\r\n- **Lights screen › on / off switches** are smaller.",
-  "signature": "ed25519:wUaQ9u8Nef1AbkYNF+Clx/BWwthFNGF3btC8cRmMwgIABeCwxSHX1eL5HogWMKBx6obVXWHwyw1yuvyuVyCtAA=="
+  "signature": "ed25519:bZDDyx0HSQhzshtgPnxUy184kjmf3Qj6bx4O2clro2DaYQcUI8pla42blmin5V7/AWMKZhEFQHBp8SqGFuP6Ag=="
 }
