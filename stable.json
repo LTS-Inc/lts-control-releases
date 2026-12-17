@@ -1,30 +1,15 @@
 {
   "channel": "stable",
-  "version": "1.7.26",
-  "released": "2026-12-16T22:53:31.169Z",
+  "version": "1.7.28",
+  "released": "2026-12-17T00:24:57.644Z",
   "assets": {
-    "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.26/LTS-Control-1.7.26-macos-arm64.pkg",
-      "sha256": "2f11fab0f9091eac4e241357711c5d8835d23fcf697c1e3faee83c9eef9da747",
-      "size": 118997833
-    },
-    "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.26/LTS-Control-1.7.26-macos-x64.pkg",
-      "sha256": "c44a61a276731395fa5d86030320b612659d9b8ca10a1c62db8cdd4a076dc6f0",
-      "size": 118167116
-    },
     "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.26/LTS-Control-Setup-1.7.26.exe",
-      "sha256": "14c99e5e859b560d37d05217fdc69ab8c9e363b58eec74fd1c02fdb5270d9e0a",
-      "size": 115440779
-    },
-    "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.26/lts-control_1.7.26_amd64.deb",
-      "sha256": "4452c7c4d712d46675c8a595b86432b5aba708b5aee6549f8de40c3919d49f73",
-      "size": 65677704
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.28/LTS-Control-Setup-1.7.28.exe",
+      "sha256": "b66907b9b7bede3c690046f1c8b0daed8c8020394f46d293cfcc38918ccf03cc",
+      "size": 115457102
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.26",
-  "summary": "## [1.7.26] - 2026-12-16\r\n\r\nRelease 1.7.26. 360° fisheye cameras are dewarped on the staff screens, with pan, tilt and zoom.\r\n\r\n### Added\r\n\r\n- **360° cameras, dewarped.** A video stream widget gains **Lens: 360° fisheye**: the round picture of a dome\r\n  camera becomes a normal view, drawn in the browser by a WebGL shader over the stream the server already\r\n  relays (no extra server load, still WebRTC or MJPEG). The admin sets how the camera is mounted, checks the\r\n  image circle against the live picture and drags an aiming picture to the opening view; staff open the widget\r\n  full size and pan, tilt and zoom on their own (drag, wheel, pinch, buttons, arrow keys).",
-  "signature": "ed25519:KN4/7nBHXGkGCAb8vuH2OruVkAXAAXMGULFnwe1YIez3lVyBzzjrSrb7yb+h00L/xvbFLAyMz3MIVU0F4OkBDA=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.28",
+  "summary": "## [1.7.28] - 2026-12-17\r\n\r\nRelease 1.7.28. A dewarped 360° camera's view stops at the edge of the lens, and Safari no longer blacks out the dewarped pictures already showing.\r\n\r\n### Changed\r\n\r\n- **360° cameras: the view stops at the lens edge.** Panning and tilting no longer reach the black beyond\r\n  the image circle: the whole view stays inside the lens. Zoomed out it stays nearer straight down (or\r\n  straight ahead on a wall camera); zooming in lets it turn further toward the horizon. A saved opening view\r\n  that reached past the edge opens at the nearest view that fits.\r\n- **Documentation.** 360° cameras are covered in the preview setup guide (how the dewarp works, which\r\n  browsers copy frames, when it falls back), troubleshooting (round picture, black picture, bent view), the\r\n  architecture and performance documents and the bench checklist; Find anything finds Widgets by \"360\",\r\n  \"fisheye\" or \"dewarp\".\r\n\r\n### Fixed\r\n\r\n- **360° cameras: Safari.** Safari and every browser on an iPhone or iPad now copy frames through the 2D\r\n  canvas from the first one. Handing them the video directly cost the page its WebGL contexts each time a\r\n  dewarped picture opened, which could black out the ones already showing. Other browsers that lose a\r\n  context once do the same for the rest of the session. A context that is lost without the browser saying\r\n  so, and frames that stay black for three seconds, also end in the round picture (black frames are tried\r\n  again after a minute), and a video the browser paused behind the dewarped view is started again.",
+  "signature": "ed25519:g+nMhnM5vY0WjQ7rE16kwVOtWDuQlEgwFTLH8uEomZIhdnXGBX9ksFm7+KBRHb7xrJcCn7kgqxF5vfg2ZKgJDQ=="
 }
