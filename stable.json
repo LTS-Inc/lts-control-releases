@@ -1,30 +1,25 @@
 {
   "channel": "stable",
-  "version": "1.7.28",
-  "released": "2026-12-17T00:27:30.234Z",
+  "version": "1.7.30",
+  "released": "2026-12-17T02:23:06.994Z",
   "assets": {
     "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.28/LTS-Control-1.7.28-macos-arm64.pkg",
-      "sha256": "f990d7526d11f9daec273112054228e658d72445ba4fcc4b38af40e709108d63",
-      "size": 119014478
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.30/LTS-Control-1.7.30-macos-arm64.pkg",
+      "sha256": "5459d8712b6e1461b192add65a416a566dc2a6af55f5cf0139eead98f7c870e4",
+      "size": 109634245
     },
     "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.28/LTS-Control-1.7.28-macos-x64.pkg",
-      "sha256": "eee3a880f03e3894d1862c84c4d9d6fa3e584ed3b39080bb067172d9c7f56b0e",
-      "size": 127196926
-    },
-    "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.28/LTS-Control-Setup-1.7.28.exe",
-      "sha256": "b66907b9b7bede3c690046f1c8b0daed8c8020394f46d293cfcc38918ccf03cc",
-      "size": 115457102
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.30/LTS-Control-1.7.30-macos-x64.pkg",
+      "sha256": "3b09a015d1c35e4a263dfe9d5260d9bede30f30c7564aeb23342102ba27936fc",
+      "size": 118178969
     },
     "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.28/lts-control_1.7.28_amd64.deb",
-      "sha256": "fed5b49b77bd181352dbf12ea1ab2267bb7d486f0128d7f956c83aef0fd4a20b",
-      "size": 65807264
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.7.30/lts-control_1.7.30_amd64.deb",
+      "sha256": "e66086349b3ada8918cd267dfa07d01a36758ad72dce002fa6fad33e445a4aed",
+      "size": 65808408
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.28",
-  "summary": "## [1.7.28] - 2026-12-17\r\n\r\nRelease 1.7.28. A dewarped 360° camera's view stops at the edge of the lens, and Safari no longer blacks out the dewarped pictures already showing.\r\n\r\n### Changed\r\n\r\n- **360° cameras: the view stops at the lens edge.** Panning and tilting no longer reach the black beyond\r\n  the image circle: the whole view stays inside the lens. Zoomed out it stays nearer straight down (or\r\n  straight ahead on a wall camera); zooming in lets it turn further toward the horizon. A saved opening view\r\n  that reached past the edge opens at the nearest view that fits.\r\n- **Documentation.** 360° cameras are covered in the preview setup guide (how the dewarp works, which\r\n  browsers copy frames, when it falls back), troubleshooting (round picture, black picture, bent view), the\r\n  architecture and performance documents and the bench checklist; Find anything finds Widgets by \"360\",\r\n  \"fisheye\" or \"dewarp\".\r\n\r\n### Fixed\r\n\r\n- **360° cameras: Safari.** Safari and every browser on an iPhone or iPad now copy frames through the 2D\r\n  canvas from the first one. Handing them the video directly cost the page its WebGL contexts each time a\r\n  dewarped picture opened, which could black out the ones already showing. Other browsers that lose a\r\n  context once do the same for the rest of the session. A context that is lost without the browser saying\r\n  so, and frames that stay black for three seconds, also end in the round picture (black frames are tried\r\n  again after a minute), and a video the browser paused behind the dewarped view is started again.",
-  "signature": "ed25519:IrQTYDd0bApu7A75s4oquoQa3C2EVfkO+TAS2c+oVy6NXs9gTrKlNTWNsyZeLFZh/YsVgsJ3GaWq06oaqQxfCw=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.7.30",
+  "summary": "## [1.7.30] - 2026-12-17\r\n\r\nRelease 1.7.30. A docked 360° camera shows the round picture and opens a dewarped panel with a Fisheye / Dewarp switch.\r\n\r\n### Changed\r\n\r\n- **360° cameras: round thumbnail, dewarped panel.** A docked 360° camera widget now shows the round\r\n  picture as the camera sends it, so the whole room is visible at a glance, and a tap anywhere on it opens\r\n  the full-size panel. The panel opens dewarped as before and has a **Fisheye** / **Dewarp** button in its\r\n  corner to switch between the round picture and the flat view. Only an open panel uses WebGL now.\r\n\r\n## [1.7.29] - 2026-12-17\r\n\r\nRelease 1.7.29. A 360° camera that fell back to the round picture in Safari is tried again, and the Widgets page says why it is not dewarped.\r\n\r\n### Fixed\r\n\r\n- **360° cameras: round picture instead of the dewarped view (Safari).** The dewarp no longer takes a\r\n  WebGL context away itself when a picture closes, rides out three context losses instead of one, and\r\n  tries again a minute after any fallback instead of staying on the round picture. The aiming picture under\r\n  Admin › Widgets now says why it is not dewarped (\"Not dewarped: …\") so the cause can be read without\r\n  the browser console.",
+  "signature": "ed25519:MGF0cjtM/y/PWOmeOCOQVjquk1ZaZkmBUjp181sk4tb/TH/2G80FiXUaGTNsFJVp4LXrC7zIJxTTZS78N5JUAQ=="
 }
