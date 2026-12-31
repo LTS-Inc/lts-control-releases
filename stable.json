@@ -1,30 +1,25 @@
 {
   "channel": "stable",
-  "version": "1.8.1",
-  "released": "2026-12-31T02:27:35.926Z",
+  "version": "1.8.2",
+  "released": "2026-12-31T05:36:44.117Z",
   "assets": {
     "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.1/LTS-Control-1.8.1-macos-arm64.pkg",
-      "sha256": "b0464c1236b390edfc5456a76e240728cd84cff82caa3fb9cb3234c5e20d929e",
-      "size": 130200191
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.2/LTS-Control-1.8.2-macos-arm64.pkg",
+      "sha256": "40aed71220cff29eed36ca71bbb686a35567305bfa694935c4b4d234a3a81edb",
+      "size": 139574030
     },
     "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.1/LTS-Control-1.8.1-macos-x64.pkg",
-      "sha256": "705ad374079168a73a133e6c1a944aa00012e1945c966846972e3e60c75df89e",
-      "size": 149714152
-    },
-    "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.1/LTS-Control-Setup-1.8.1.exe",
-      "sha256": "f81af7c620d7179bae92f4948a393008656cc621b793a6f4dd6ce3954beb2010",
-      "size": 129471110
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.2/LTS-Control-1.8.2-macos-x64.pkg",
+      "sha256": "81f25b10d549a66cab61eaa0645efde9e27a1200c88492ec1999bb8ef9008628",
+      "size": 140713540
     },
     "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.1/lts-control_1.8.1_amd64.deb",
-      "sha256": "ef49a3c64b880d0b45b61664a172f65285e6213321852bdabfb4f2af67f132d9",
-      "size": 83384012
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.2/lts-control_1.8.2_amd64.deb",
+      "sha256": "1447e9191643459a63eef909c31f4b8d5f662e3de52db471722895e001409073",
+      "size": 83100048
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.8.1",
-  "summary": "## [1.8.1] - 2026-12-30\r\n\r\nRelease 1.8.1. A corrected setup guide for the fleet service and remote access. Nothing changes in how a venue runs.\r\n\r\n### Changed\r\n\r\n- **Fleet service setup** ([docs/fleet.md](docs/fleet.md)): the guide now covers what the first real setup ran into: the\r\n  policy that lets people add an authenticator app, the setting that makes Cloudflare ask for the second step, the two\r\n  policies the API token needs and what a 403 at a venue means, and how a venue picks up **Server desktop** later.\r\n- The fleet service's own Cloudflare settings are kept in the repository, so it can be deployed from any computer.",
-  "signature": "ed25519:yxnH92aWS2kKc0mjNHY0pNxj8G26o9EcpVetWMZn9gE1QCZNZqb61VrYA64LV60ZUAG/L3952vxBxofYYoAvDQ=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.8.2",
+  "summary": "## [1.8.2] - 2026-12-30\r\n\r\nRelease 1.8.2. The Govee settings in tabs with searchable lists, and a Matter check that says why each light is not ready.\r\n\r\n### Added\r\n\r\n- **Check Matter lists every Govee light with the reason it is not ready** (Admin › Lighting › Govee › Matter): the added\r\n  lights and those found on the network or the Govee cloud account, each as ready to pair, already paired, on another\r\n  network, or not waiting to be paired, with what to do about it.\r\n\r\n### Changed\r\n\r\n- **Govee settings are a workspace with tabs** (Admin › Lighting › Govee) instead of one long page: Lights, Add lights,\r\n  Matter, Account & cloud, and Effects. The lists of added, scanned and checked lights use the page's full width, each\r\n  with a search, a sort order and filters with counts (not answering, not shown to staff, no floor zone, not added yet).\r\n  Sorted by floor zone, connection or model, the added lights stand under a heading for each.",
+  "signature": "ed25519:gERYEWKwMHbzuQmR+wXyK0Gw29N4/HF5WT04p8jUc+Wjkp9XoQENvwbBCrIfqI2FTymNwMYrVu1QlAqnAxgrDQ=="
 }
