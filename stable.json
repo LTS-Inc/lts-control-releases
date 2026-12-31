@@ -1,7 +1,7 @@
 {
   "channel": "stable",
   "version": "1.8.1",
-  "released": "2026-12-31T02:26:36.187Z",
+  "released": "2026-12-31T02:27:35.926Z",
   "assets": {
     "darwin-arm64": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.1/LTS-Control-1.8.1-macos-arm64.pkg",
@@ -13,6 +13,11 @@
       "sha256": "705ad374079168a73a133e6c1a944aa00012e1945c966846972e3e60c75df89e",
       "size": 149714152
     },
+    "win32-x64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.1/LTS-Control-Setup-1.8.1.exe",
+      "sha256": "f81af7c620d7179bae92f4948a393008656cc621b793a6f4dd6ce3954beb2010",
+      "size": 129471110
+    },
     "linux-amd64-deb": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.1/lts-control_1.8.1_amd64.deb",
       "sha256": "ef49a3c64b880d0b45b61664a172f65285e6213321852bdabfb4f2af67f132d9",
@@ -21,5 +26,5 @@
   },
   "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.8.1",
   "summary": "## [1.8.1] - 2026-12-30\r\n\r\nRelease 1.8.1. A corrected setup guide for the fleet service and remote access. Nothing changes in how a venue runs.\r\n\r\n### Changed\r\n\r\n- **Fleet service setup** ([docs/fleet.md](docs/fleet.md)): the guide now covers what the first real setup ran into: the\r\n  policy that lets people add an authenticator app, the setting that makes Cloudflare ask for the second step, the two\r\n  policies the API token needs and what a 403 at a venue means, and how a venue picks up **Server desktop** later.\r\n- The fleet service's own Cloudflare settings are kept in the repository, so it can be deployed from any computer.",
-  "signature": "ed25519:uj/BPFsCDZSmx98jbNGDJgpR41TNqeAWbZbwnrm993Al8hs2y1bXjVwrfoxbsbnbO1I2KUwlq23NSMhcOJpUBA=="
+  "signature": "ed25519:yxnH92aWS2kKc0mjNHY0pNxj8G26o9EcpVetWMZn9gE1QCZNZqb61VrYA64LV60ZUAG/L3952vxBxofYYoAvDQ=="
 }
