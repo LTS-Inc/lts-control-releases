@@ -1,30 +1,15 @@
 {
   "channel": "stable",
-  "version": "1.8.2",
-  "released": "2026-12-31T05:39:28.224Z",
+  "version": "1.8.3",
+  "released": "2026-12-31T05:55:44.774Z",
   "assets": {
-    "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.2/LTS-Control-1.8.2-macos-arm64.pkg",
-      "sha256": "40aed71220cff29eed36ca71bbb686a35567305bfa694935c4b4d234a3a81edb",
-      "size": 139574030
-    },
-    "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.2/LTS-Control-1.8.2-macos-x64.pkg",
-      "sha256": "81f25b10d549a66cab61eaa0645efde9e27a1200c88492ec1999bb8ef9008628",
-      "size": 140713540
-    },
     "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.2/LTS-Control-Setup-1.8.2.exe",
-      "sha256": "d04382f850fc77e098e5406baf6424a8a80b3c2fb3aaf88077239762c8797a8e",
-      "size": 129480927
-    },
-    "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.2/lts-control_1.8.2_amd64.deb",
-      "sha256": "1447e9191643459a63eef909c31f4b8d5f662e3de52db471722895e001409073",
-      "size": 83100048
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.3/LTS-Control-Setup-1.8.3.exe",
+      "sha256": "c58d3f86c23b788c97ea96351525e41df3235fac13e1b7b37fa2c65e1ba6f40e",
+      "size": 129730840
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.8.2",
-  "summary": "## [1.8.2] - 2026-12-30\r\n\r\nRelease 1.8.2. The Govee settings in tabs with searchable lists, and a Matter check that says why each light is not ready.\r\n\r\n### Added\r\n\r\n- **Check Matter lists every Govee light with the reason it is not ready** (Admin › Lighting › Govee › Matter): the added\r\n  lights and those found on the network or the Govee cloud account, each as ready to pair, already paired, on another\r\n  network, or not waiting to be paired, with what to do about it.\r\n\r\n### Changed\r\n\r\n- **Govee settings are a workspace with tabs** (Admin › Lighting › Govee) instead of one long page: Lights, Add lights,\r\n  Matter, Account & cloud, and Effects. The lists of added, scanned and checked lights use the page's full width, each\r\n  with a search, a sort order and filters with counts (not answering, not shown to staff, no floor zone, not added yet).\r\n  Sorted by floor zone, connection or model, the added lights stand under a heading for each.",
-  "signature": "ed25519:551r9K1gMU/GHvkA6rCwwJFCvB16lRBYNqo7IiWwZV1eDASoVLzh0Ip3SCFAIZsXx5H1FtkCcyqyOCdWIu0MBQ=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.8.3",
+  "summary": "## [1.8.3] - 2026-12-31\r\n\r\nRelease 1.8.3. A New Year's countdown for the TVs, built in.\r\n\r\n### Added\r\n\r\n- **Countdown** plugin (Settings › Plugins › Countdown), the standalone Venue Countdown app built in: a full-screen New\r\n  Year's countdown at `/countdown/` for any TV with a browser behind it, with party animations, trivia, timed messages,\r\n  the venue's own logo and name, and a finale at midnight. Edit it with a live preview, rehearse it on every screen, or\r\n  start a timer from the page, a preset or a widget. A venue file saved by the standalone app can be opened there.",
+  "signature": "ed25519:IgrGugsTd1EXIZQeuMw36jq25tTRcz41S2M1f5q9Ak0OlmvAyAuMt+NhEtcT1ZPYQZJauUlOB4A86oH7jjj9Bg=="
 }
