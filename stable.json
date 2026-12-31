@@ -1,15 +1,30 @@
 {
   "channel": "stable",
   "version": "1.8.3",
-  "released": "2026-12-31T05:55:44.774Z",
+  "released": "2026-12-31T05:57:24.770Z",
   "assets": {
+    "darwin-arm64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.3/LTS-Control-1.8.3-macos-arm64.pkg",
+      "sha256": "906270b3b16812f3883b947288582bed84570f754c239965543a998f28975d14",
+      "size": 130506561
+    },
+    "darwin-x64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.3/LTS-Control-1.8.3-macos-x64.pkg",
+      "sha256": "57ad97f443392c55c3763077e023b93af66534d4d7cd1fc98f2aa940b753a28e",
+      "size": 141013792
+    },
     "win32-x64": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.3/LTS-Control-Setup-1.8.3.exe",
       "sha256": "c58d3f86c23b788c97ea96351525e41df3235fac13e1b7b37fa2c65e1ba6f40e",
       "size": 129730840
+    },
+    "linux-amd64-deb": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.3/lts-control_1.8.3_amd64.deb",
+      "sha256": "d90bb47c54a9e9cfe8bdfd82e79b51b5a81d89348e682e0a594391351ff87b25",
+      "size": 83780132
     }
   },
   "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.8.3",
   "summary": "## [1.8.3] - 2026-12-31\r\n\r\nRelease 1.8.3. A New Year's countdown for the TVs, built in.\r\n\r\n### Added\r\n\r\n- **Countdown** plugin (Settings › Plugins › Countdown), the standalone Venue Countdown app built in: a full-screen New\r\n  Year's countdown at `/countdown/` for any TV with a browser behind it, with party animations, trivia, timed messages,\r\n  the venue's own logo and name, and a finale at midnight. Edit it with a live preview, rehearse it on every screen, or\r\n  start a timer from the page, a preset or a widget. A venue file saved by the standalone app can be opened there.",
-  "signature": "ed25519:IgrGugsTd1EXIZQeuMw36jq25tTRcz41S2M1f5q9Ak0OlmvAyAuMt+NhEtcT1ZPYQZJauUlOB4A86oH7jjj9Bg=="
+  "signature": "ed25519:V/AzPaLYtTdkPRk9kUhG40n2xjVIBPap8qeyCR9e/5AlxBJzTEuBqcMICsxdcdXie25EuAujygAQWdnpDg79Dg=="
 }
