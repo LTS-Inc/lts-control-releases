@@ -1,7 +1,7 @@
 {
   "channel": "stable",
   "version": "1.8.4",
-  "released": "2026-12-31T06:37:16.645Z",
+  "released": "2026-12-31T06:38:55.411Z",
   "assets": {
     "darwin-arm64": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.4/LTS-Control-1.8.4-macos-arm64.pkg",
@@ -13,6 +13,11 @@
       "sha256": "9478f08138f8546f5200537bef51ed4fe75c50a507d1f71539d52f642bbfd05c",
       "size": 141016771
     },
+    "win32-x64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.4/LTS-Control-Setup-1.8.4.exe",
+      "sha256": "70e657abe706029657aad0264a9dac8bdd9297edab2cfe35e2e45fdb1dee7143",
+      "size": 129510961
+    },
     "linux-amd64-deb": {
       "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.4/lts-control_1.8.4_amd64.deb",
       "sha256": "d7624cf88dfe06c101cbdc09b366893ed450fd9ef8f2521eb83008cd4648448d",
@@ -21,5 +26,5 @@
   },
   "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.8.4",
   "summary": "## [1.8.4] - 2026-12-31\r\n\r\nRelease 1.8.4. The countdown's last minute is one big number.\r\n\r\n### Changed\r\n\r\n- **Countdown** shows the last minute as one big number in the middle of the screen (`59`, `58`, …) instead of `00 : 59`,\r\n  with every animation and on upright screens too.",
-  "signature": "ed25519:uUpWC/Y1V0X/ONzJ7p3SIS8cA4vTpqT/RcC5x7HtxasTzYANjFWvKR3O2R9OSecMcrCJyTyOQCBIQ0W8NGO+Cw=="
+  "signature": "ed25519:YjUnW/hVgxik8WvZlRmHcCH759bnHyHDXW8p7w1i+7QLS4i0Y43FYOFgKTB15eLjLMdYRryzhXNpLnMTtU9nDQ=="
 }
