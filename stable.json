@@ -1,15 +1,25 @@
 {
   "channel": "stable",
-  "version": "1.8.0",
-  "released": "2026-12-30T09:18:33.337Z",
+  "version": "1.8.1",
+  "released": "2026-12-31T02:26:36.187Z",
   "assets": {
-    "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.0/LTS-Control-Setup-1.8.0.exe",
-      "sha256": "97f13044bebdd8eefceb7291c2549fe5d5638b9b80951137a1377533688627d7",
-      "size": 129461975
+    "darwin-arm64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.1/LTS-Control-1.8.1-macos-arm64.pkg",
+      "sha256": "b0464c1236b390edfc5456a76e240728cd84cff82caa3fb9cb3234c5e20d929e",
+      "size": 130200191
+    },
+    "darwin-x64": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.1/LTS-Control-1.8.1-macos-x64.pkg",
+      "sha256": "705ad374079168a73a133e6c1a944aa00012e1945c966846972e3e60c75df89e",
+      "size": 149714152
+    },
+    "linux-amd64-deb": {
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.1/lts-control_1.8.1_amd64.deb",
+      "sha256": "ef49a3c64b880d0b45b61664a172f65285e6213321852bdabfb4f2af67f132d9",
+      "size": 83384012
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.8.0",
-  "summary": "## [1.8.0] - 2026-12-30\r\n\r\nRelease 1.8.0. A usage report to share with the venue, one dashboard for every venue with alerts and off-site backups, remote access from that dashboard, six more lighting effects, fuller Soundtrack cards, and a security fix for venues with a staff PIN.\r\n\r\n### Added\r\n\r\n- **Usage report** (Admin › Usage report): what each TV showed and for how long, by channel, program, sport, source and\r\n  TV, over any dates. Print it, save it as a PDF to share with the venue, or download the programs as CSV. Recording\r\n  starts with this version. Set opening hours there so TVs switched off by hand do not count at night.\r\n- **Fleet service** (`apps/fleet`, on Cloudflare; [setup](docs/fleet.md)): every venue's state, version and last backup on\r\n  one page, with Slack and email alerts when a venue goes quiet, a device stays offline or backups stop. Connect a venue\r\n  under **System › Fleet**. Its nightly backup is encrypted before it leaves, and only the recovery key opens it.\r\n  Nothing is sent until a venue is connected.\r\n- **Remote access from the fleet dashboard**, off until an admin turns it on under **System › Fleet**: **Venue control**\r\n  opens the venue's screens, **Server desktop** the server's own screen, and **Power and BIOS** a KVM box, also while the\r\n  server is off. Behind a two-step sign-in, with a record of who opened what, and without opening a port at the venue\r\n  ([setup](docs/fleet.md#remote-access)). The installers now bring Cloudflare's `cloudflared`.\r\n- Six more lighting effects, on every brand (Hue, Govee, WLED, DMX): **Alternating colours**, **Colour wave**,\r\n  **Twinkle**, **Candle flicker**, **Celebration burst** (a few seconds of flashes, then the lights go back) and\r\n  **Slow drift**, a glide over a length set in minutes that ends at full brightness on its last colour, bright white\r\n  unless set, and then stops by itself. The scene starter **Closing lights-up** is a 10 minute drift to run before\r\n  closing.\r\n- **Resync** on the staff Lights sheet (and **Try again** on its \"lights not answering\" line): every lighting brand\r\n  reads its lights again now, and a Govee light that does not answer is looked for at a new address.\r\n- Soundtrack cards say which player they are: the card's name, the Soundtrack symbol and the processor input the\r\n  player is plugged into (\"Bar music · plays into Soundtrack 1\"). Set it under **Plugins › Soundtrack › Zones ›\r\n  Plays into**.\r\n- **Audio › Staff screens › Music cards**: put the music cards above or below the zones, order them, hide the ones\r\n  staff do not need, and take the volume buttons off the cards.\r\n- More of what Soundtrack's API offers, on the staff card: **Order** (Shuffle, Smart Shuffle, linear playback),\r\n  **Block song** with a reason, and **Choose music**: the company's playlists and schedules (or start a playlist\r\n  at one song), a search of Soundtrack's catalogue, the queue (queue a song, play it now, clear the queued songs,\r\n  up next, recently played) and the blocked songs. Explicit songs carry an EXPLICIT tag. New plugin commands for\r\n  presets, widgets and buttons: skip several songs, set the order, queue a song, clear the queue, block the song\r\n  playing, unblock.\r\n\r\n### Changed\r\n\r\n- The lighting scene builder is five tabs (Name, Lights, Look, Effect, Options) instead of one long page: it fits the\r\n  screen, a tab with a long list scrolls inside itself, and the light groups start folded for admins too.\r\n- Names and button labels",
-  "signature": "ed25519:u9lsPQP4bduRoTgN/HD48BZqa3VLl/lYa9MIKWw1fuQtBh+Uljkohk3yr/P0Ojwsn3TSOLvZh+8hv+4bY9ztAA=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.8.1",
+  "summary": "## [1.8.1] - 2026-12-30\r\n\r\nRelease 1.8.1. A corrected setup guide for the fleet service and remote access. Nothing changes in how a venue runs.\r\n\r\n### Changed\r\n\r\n- **Fleet service setup** ([docs/fleet.md](docs/fleet.md)): the guide now covers what the first real setup ran into: the\r\n  policy that lets people add an authenticator app, the setting that makes Cloudflare ask for the second step, the two\r\n  policies the API token needs and what a 403 at a venue means, and how a venue picks up **Server desktop** later.\r\n- The fleet service's own Cloudflare settings are kept in the repository, so it can be deployed from any computer.",
+  "signature": "ed25519:uj/BPFsCDZSmx98jbNGDJgpR41TNqeAWbZbwnrm993Al8hs2y1bXjVwrfoxbsbnbO1I2KUwlq23NSMhcOJpUBA=="
 }
