@@ -1,30 +1,25 @@
 {
   "channel": "stable",
-  "version": "1.8.3",
-  "released": "2026-12-31T05:57:24.770Z",
+  "version": "1.8.4",
+  "released": "2026-12-31T06:37:16.645Z",
   "assets": {
     "darwin-arm64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.3/LTS-Control-1.8.3-macos-arm64.pkg",
-      "sha256": "906270b3b16812f3883b947288582bed84570f754c239965543a998f28975d14",
-      "size": 130506561
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.4/LTS-Control-1.8.4-macos-arm64.pkg",
+      "sha256": "9833299bab239fca90af6d302f80d630447fb1fcb8ab24c6089e3a0434890803",
+      "size": 130507622
     },
     "darwin-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.3/LTS-Control-1.8.3-macos-x64.pkg",
-      "sha256": "57ad97f443392c55c3763077e023b93af66534d4d7cd1fc98f2aa940b753a28e",
-      "size": 141013792
-    },
-    "win32-x64": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.3/LTS-Control-Setup-1.8.3.exe",
-      "sha256": "c58d3f86c23b788c97ea96351525e41df3235fac13e1b7b37fa2c65e1ba6f40e",
-      "size": 129730840
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.4/LTS-Control-1.8.4-macos-x64.pkg",
+      "sha256": "9478f08138f8546f5200537bef51ed4fe75c50a507d1f71539d52f642bbfd05c",
+      "size": 141016771
     },
     "linux-amd64-deb": {
-      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.3/lts-control_1.8.3_amd64.deb",
-      "sha256": "d90bb47c54a9e9cfe8bdfd82e79b51b5a81d89348e682e0a594391351ff87b25",
-      "size": 83780132
+      "url": "https://github.com/LTS-Inc/lts-control-releases/releases/download/v1.8.4/lts-control_1.8.4_amd64.deb",
+      "sha256": "d7624cf88dfe06c101cbdc09b366893ed450fd9ef8f2521eb83008cd4648448d",
+      "size": 83786008
     }
   },
-  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.8.3",
-  "summary": "## [1.8.3] - 2026-12-31\r\n\r\nRelease 1.8.3. A New Year's countdown for the TVs, built in.\r\n\r\n### Added\r\n\r\n- **Countdown** plugin (Settings › Plugins › Countdown), the standalone Venue Countdown app built in: a full-screen New\r\n  Year's countdown at `/countdown/` for any TV with a browser behind it, with party animations, trivia, timed messages,\r\n  the venue's own logo and name, and a finale at midnight. Edit it with a live preview, rehearse it on every screen, or\r\n  start a timer from the page, a preset or a widget. A venue file saved by the standalone app can be opened there.",
-  "signature": "ed25519:V/AzPaLYtTdkPRk9kUhG40n2xjVIBPap8qeyCR9e/5AlxBJzTEuBqcMICsxdcdXie25EuAujygAQWdnpDg79Dg=="
+  "notes": "https://github.com/LTS-Inc/lts-control-releases/releases/tag/v1.8.4",
+  "summary": "## [1.8.4] - 2026-12-31\r\n\r\nRelease 1.8.4. The countdown's last minute is one big number.\r\n\r\n### Changed\r\n\r\n- **Countdown** shows the last minute as one big number in the middle of the screen (`59`, `58`, …) instead of `00 : 59`,\r\n  with every animation and on upright screens too.",
+  "signature": "ed25519:uUpWC/Y1V0X/ONzJ7p3SIS8cA4vTpqT/RcC5x7HtxasTzYANjFWvKR3O2R9OSecMcrCJyTyOQCBIQ0W8NGO+Cw=="
 }
